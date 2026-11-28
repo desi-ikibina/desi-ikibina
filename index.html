@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desi - Ikibina Umucyo</title>
+<style>
+  body { font-family: sans-serif; background: #f0f2f5; padding: 10px; color: #333; margin: 0; }
+  .box { max-width: 520px; margin: 10px auto; background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  h1 { color: #008080; text-align: center; font-size: 20px; margin-bottom: 4px; }
+  h3 { border-bottom: 1px solid #eee; padding-bottom: 4px; margin-top: 16px; color: #008080; font-size: 16px; }
+  input, textarea, button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; box-sizing: border-box; }
+  button { background: #008080; color: white; border: none; font-weight: bold; cursor: pointer; }
+  .yellow { background: #ffcc00; color: #000; display: block; text-align: center; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; margin: 8px 0; }
+  .green { background: #198754; }
+  .orange { background: #fd7e14; }
+  .red { background: #dc3545; padding: 4px 8px; font-size: 12px; width: auto; }
+  .sm { padding: 4px 8px; font-size: 11px; width: auto; margin-top: 4px; border-radius: 4px; }
+  .card { background: #e6f4f4; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  .nav { display: flex; gap: 4px; background: #e9ecef; padding: 4px; border-radius: 8px; margin-bottom: 12px; }
+  .nav button { flex: 1; padding: 8px 2px; background: transparent; color: #333; font-size: 12px; margin: 0; }
+  .nav button.act { background: #008080; color: white; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  th, td { padding: 8px 4px; border-bottom: 1px solid #ddd; text-align: left; }
+  th { background: #008080; color: white; }
+  .cmt { background: #f8f9fa; padding: 10px; border-left: 3px solid #008080; border-radius: 6px; margin: 8px 0; font-size: 14px; }
+  .rpl { background: #eef6f6; padding: 6px 10px; border-left: 2px solid #198754; margin: 5px 0 0 15px; border-radius: 4px; font-size: 13px; }
+  .rpl-btn { background: none; color: #008080; border: none; padding: 2px 0; font-size: 12px; width: auto; text-decoration: underline; margin-top: 4px; }
+  .live { text-align: center; font-size: 12px; color: #198754; font-weight: bold; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- 1. KWINJIRA (NTA NIMERO CYANGWA PIN BIGARAGARA) -->
+<div class="box" id="p1">
+  <h1>Desi - Ikibina Umucyo</h1>
+  <p style="text-align:center; font-size:13px; color:#666;">Injira ukoresheje nimero yawe ibaruye mu kibina</p>
+  <input id="ph" type="tel" autocomplete="off" placeholder="Andika nimero yawe ya telefone">
+  <input id="pn" type="password" inputmode="numeric" autocomplete="off" placeholder="Andika PIN y'Ikibina">
+  <button onclick="var p=document.getElementById('ph').value.trim().replace(/\s+/g,'');var pin=document.getElementById('pn').value.trim();if(pin=='3418'&&db[p]){me=p;isAdm=(p=='0788527489');document.getElementById('who').innerText=db[p].n;document.getElementById('admBox').style.display=isAdm?'block':'none';document.getElementById('p1').style.display='none';document.getElementById('p2').style.display='block';document.getElementById('err').innerText='';draw();syncLoad();}else{document.getElementById('err').innerText='Nimero cyangwa PIN si yo!';}">Injira mu Kibina</button>
+  <p id="err" style="color:red; text-align:center; font-size:14px;"></p>
+</div>
+
+<!-- 2. IMBERE MU RUBUGA -->
+<div class="box" id="p2" style="display:none;">
+  <button style="background:#6c757d; width:auto; float:right; padding:5px 10px; font-size:12px;" onclick="me='';document.getElementById('p2').style.display='none';document.getElementById('p1').style.display='block';document.getElementById('ph').value='';document.getElementById('pn').value='';">Sohoka</button>
+  <h1>Desi - Ikibina Umucyo</h1>
+  <div class="live" id="stLive">🟢 Amakuru ahita agera kuri bose</div>
+  <p>Murakaza neza, <b id="who" style="color:#008080;"></b>!</p>
+
+  <div class="card">
+    <b>Nimero y'Ikibina: 0788 527 489</b><br>
+    <span style="font-size:22px; color:#198754; font-weight:bold;" id="bal">150,000 RWF</span><br>
+    <small style="color:#fd7e14; font-weight:bold;" id="ltot">Inguzanyo zatanzwe: 0 RWF</small>
+  </div>
+
+  <div class="nav">
+    <button class="act" id="b1" onclick="tab(1)">🏠 Imisanzu</button>
+    <button id="b2" onclick="tab(2)">💰 Inguzanyo</button>
+    <button id="b3" onclick="tab(3)">💬 Ibitekerezo</button>
+    <button id="b4" onclick="tab(4)">👥 Abantu</button>
+  </div>
+
+  <!-- IMISANZU -->
+  <div id="t1">
+    <h3>Ishyura na MoMo</h3>
+    <input id="amt" type="number" oninput="var a=this.value;document.getElementById('dial').href=a>0?'tel:*182*1*1*0788527489*'+a+'%23':'tel:*182*1*1*0788527489%23';" placeholder="Amafaranga utanze (RWF)">
+    <a id="dial" href="tel:*182*1*1*0788527489%23" class="yellow" onclick="if(Number(document.getElementById('amt').value)>0){pend=Number(document.getElementById('amt').value);document.getElementById('mbox').style.display='block';}">📱 Ishyura na MoMo Ubu</a>
+    <div id="mbox" style="display:none; background:#fff9db; padding:10px; border-radius:8px;">
+      Nimara kwemeza kuri MoMo, kanda hano:<br>
+      <button class="green" onclick="payAction()">✓ Namaze kwishyura</button>
+    </div>
+
+    <h3>Uko Abanyamuryango Bishyura</h3>
+    <table><thead><tr><th>Izina</th><th>Umusanzu</th></tr></thead><tbody id="sumTbl"></tbody></table>
+
+    <h3>Imisanzu iheruka</h3>
+    <table><thead><tr><th>Izina</th><th>RWF</th></tr></thead><tbody id="actTbl"></tbody></table>
+  </div>
+
+  <!-- INGUZANYO -->
+  <div id="t2" style="display:none;">
+    <h3 style="color:#fd7e14;">Saba Inguzanyo (Nta ngwate)</h3>
+    <input id="lid" type="text" maxlength="16" placeholder="Nimero y'Indangamuntu (ID - Imibare 16)">
+    <input id="lamt" type="number" placeholder="Amafaranga wifuza kuguza">
+    <input id="ldate" type="date">
+    <button class="orange" onclick="loanAction()">Saba Inguzanyo</button>
+
+    <h3 style="color:#fd7e14;">Abagujije Bose</h3>
+    <table><thead><tr><th style="background:#fd7e14">Uwagujije</th><th style="background:#fd7e14">ID & Itariki</th><th style="background:#fd7e14">RWF / Imiterere</th></tr></thead><tbody id="loanTbl"></tbody></table>
+  </div>
+
+  <!-- IBITEKEREZO + GUSUBIZANYA (REPLY) -->
+  <div id="t3" style="display:none;">
+    <h3>Ibitekerezo by'Abanyamuryango</h3>
+    <textarea id="ctxt" rows="2" placeholder="Andika igitekerezo kigaragarira bose..."></textarea>
+    <button onclick="cmtAction()">Ohereza Igitekerezo</button>
+    <div id="clist"></div>
+  </div>
+
+  <!-- ABANYAMURYANGO -->
+  <div id="t4" style="display:none;">
+    <div id="admBox" style="display:none; background:#f8f9fa; padding:10px; border:1px dashed #333; border-radius:8px; margin-bottom:10px;">
+      <b>🔐 Admin: Andika Abanyamuryango</b>
+      <input id="nn" placeholder="Amazina">
+      <input id="np" type="tel" placeholder="Nimero (078...)">
+      <button class="green" onclick="addMemAction()">+ Andika Umuntu</button>
+      <textarea id="bl" rows="3" placeholder="List: Izina, Nimero"></textarea>
+      <button style="background:#343a40" onclick="bulkMemAction()">+ Emeza List</button>
+    </div>
+    <h3>Abanyamuryango Bose</h3>
+    <table><thead><tr><th>Amazina</th><th>Nimero</th><th>Siba</th></tr></thead><tbody id="memTbl"></tbody></table>
+  </div>
+</div>
+
+<script>
+  var URL_DB = "https://npoint.io";
+  var db = {
+    '0788527489': {n:'Admin Umucyo', p:0},
+    '0788000001': {n:'Habimana Jean', p:100000},
+    '0788000002': {n:'Mukamana Marie', p:50000}
+  };
+  var acts = [{n:'Habimana Jean', a:100000}, {n:'Mukamana Marie', a:50000}];
+  var loans = [];
+  var cmts = [{id:1, n:'Mukamana Marie', t:'Ubu buryo burimo umucyo!', r:[]}];
+  var me = '', isAdm = false, pend = 0, busy = false;
+
+  function tab(n) {
+    for (var i=1; i<=4; i++) {
+      document.getElementById('t'+i).style.display = (i==n)?'block':'none';
+      document.getElementById('b'+i).className = (i==n)?'act':'';
+    }
+  }
+
+  // KUVANA AMAKURU MASHYA KURI BOSE
+  function syncLoad(cb) {
+    if (busy && !cb) return;
+    fetch(URL_DB + "?t=" + Date.now(), {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.db) {
+          db = d.db;
+          if (!db['0788527489']) db['0788527489'] = {n:'Admin Umucyo', p:0};
+          acts = d.acts || [];
+          loans = d.loans || [];
+          cmts = d.cmts || [];
+          if (me != '') {
+            document.getElementById('stLive').innerText = "🟢 Amakuru ahita agera kuri bose";
+            draw();
+          }
+        }
+        if (cb) cb();
+      })
+      .catch(function(){
+        if (me != '') document.getElementById('stLive').innerText = "🟡 Biri gushaka interineti...";
+        if (cb) cb();
+      });
+  }
+
+  // KUBIKA AMAKURU NGO BOSE BAYABONE
+  function syncSave() {
+    busy = true;
+    draw();
+    fetch(URL_DB, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({db:db, acts:acts, loans:loans, cmts:cmts})
+    }).then(function(){ busy = false; }).catch(function(){ busy = false; });
+  }
+
+  syncLoad();
+  setInterval(function(){ syncLoad(); }, 2500);
+
+  // IBIKORWA BYOSE (BIBANZA KUVANA AMAKURU AHERUKA MBERE YO KUBIKA)
+  function payAction() {
+    if (pend <= 0) return;
+    var val = pend; pend = 0;
+    document.getElementById('amt').value = '';
+    document.getElementById('mbox').style.display = 'none';
+    syncLoad(function(){
+      db[me].p = Number(db[me].p || 0) + val;
+      acts.unshift({n:db[me].n, a:val});
+      syncSave();
+    });
+  }
+
+  function loanAction() {
+    var idn = document.getElementById('lid').value.trim();
+    var a = Number(document.getElementById('lamt').value);
+    var dt = document.getElementById('ldate').value;
+    if (idn.length < 16 || a <= 0 || dt == '') {
