@@ -31,17 +31,15 @@
 </head>
 <body>
 
-<!-- 1. KWINJIRA (NTA NIMERO CYANGWA PIN BIGARAGARA) -->
 <div class="box" id="p1">
   <h1>Desi - Ikibina Umucyo</h1>
   <p style="text-align:center; font-size:13px; color:#666;">Injira ukoresheje nimero yawe ibaruye mu kibina</p>
   <input id="ph" type="tel" autocomplete="off" placeholder="Andika nimero yawe ya telefone">
   <input id="pn" type="password" inputmode="numeric" autocomplete="off" placeholder="Andika PIN y'Ikibina">
-  <button onclick="var p=document.getElementById('ph').value.trim().replace(/\s+/g,'');var pin=document.getElementById('pn').value.trim();if(pin=='3418'&&db[p]){me=p;isAdm=(p=='0788527489');document.getElementById('who').innerText=db[p].n;document.getElementById('admBox').style.display=isAdm?'block':'none';document.getElementById('p1').style.display='none';document.getElementById('p2').style.display='block';document.getElementById('err').innerText='';draw();syncLoad();}else{document.getElementById('err').innerText='Nimero cyangwa PIN si yo!';}">Injira mu Kibina</button>
+  <button onclick="doLogin()">Injira mu Kibina</button>
   <p id="err" style="color:red; text-align:center; font-size:14px;"></p>
 </div>
 
-<!-- 2. IMBERE MU RUBUGA -->
 <div class="box" id="p2" style="display:none;">
   <button style="background:#6c757d; width:auto; float:right; padding:5px 10px; font-size:12px;" onclick="me='';document.getElementById('p2').style.display='none';document.getElementById('p1').style.display='block';document.getElementById('ph').value='';document.getElementById('pn').value='';">Sohoka</button>
   <h1>Desi - Ikibina Umucyo</h1>
@@ -61,7 +59,6 @@
     <button id="b4" onclick="tab(4)">👥 Abantu</button>
   </div>
 
-  <!-- IMISANZU -->
   <div id="t1">
     <h3>Ishyura na MoMo</h3>
     <input id="amt" type="number" oninput="var a=this.value;document.getElementById('dial').href=a>0?'tel:*182*1*1*0788527489*'+a+'%23':'tel:*182*1*1*0788527489%23';" placeholder="Amafaranga utanze (RWF)">
@@ -78,7 +75,6 @@
     <table><thead><tr><th>Izina</th><th>RWF</th></tr></thead><tbody id="actTbl"></tbody></table>
   </div>
 
-  <!-- INGUZANYO -->
   <div id="t2" style="display:none;">
     <h3 style="color:#fd7e14;">Saba Inguzanyo (Nta ngwate)</h3>
     <input id="lid" type="text" maxlength="16" placeholder="Nimero y'Indangamuntu (ID - Imibare 16)">
@@ -90,7 +86,6 @@
     <table><thead><tr><th style="background:#fd7e14">Uwagujije</th><th style="background:#fd7e14">ID & Itariki</th><th style="background:#fd7e14">RWF / Imiterere</th></tr></thead><tbody id="loanTbl"></tbody></table>
   </div>
 
-  <!-- IBITEKEREZO + GUSUBIZANYA (REPLY) -->
   <div id="t3" style="display:none;">
     <h3>Ibitekerezo by'Abanyamuryango</h3>
     <textarea id="ctxt" rows="2" placeholder="Andika igitekerezo kigaragarira bose..."></textarea>
@@ -98,7 +93,6 @@
     <div id="clist"></div>
   </div>
 
-  <!-- ABANYAMURYANGO -->
   <div id="t4" style="display:none;">
     <div id="admBox" style="display:none; background:#f8f9fa; padding:10px; border:1px dashed #333; border-radius:8px; margin-bottom:10px;">
       <b>🔐 Admin: Andika Abanyamuryango</b>
@@ -125,6 +119,26 @@
   var cmts = [{id:1, n:'Mukamana Marie', t:'Ubu buryo burimo umucyo!', r:[]}];
   var me = '', isAdm = false, pend = 0, busy = false;
 
+  function doLogin() {
+    var p = document.getElementById('ph').value.trim().replace(/\s+/g,'');
+    var pin = document.getElementById('pn').value.trim();
+    if (!db['0788527489']) db['0788527489'] = {n:'Admin Umucyo', p:0};
+
+    if (pin == '3418' && db[p]) {
+      me = p;
+      isAdm = (p == '0788527489');
+      document.getElementById('who').innerText = db[p].n;
+      document.getElementById('admBox').style.display = isAdm ? 'block' : 'none';
+      document.getElementById('p1').style.display = 'none';
+      document.getElementById('p2').style.display = 'block';
+      document.getElementById('err').innerText = '';
+      draw();
+      syncLoad();
+    } else {
+      document.getElementById('err').innerText = 'Nimero cyangwa PIN si yo!';
+    }
+  }
+
   function tab(n) {
     for (var i=1; i<=4; i++) {
       document.getElementById('t'+i).style.display = (i==n)?'block':'none';
@@ -132,13 +146,12 @@
     }
   }
 
-  // KUVANA AMAKURU MASHYA KURI BOSE
   function syncLoad(cb) {
     if (busy && !cb) return;
     fetch(URL_DB + "?t=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.json(); })
       .then(function(d){
-        if (d && d.db) {
+        if (d && d.db && Object.keys(d.db).length > 0) {
           db = d.db;
           if (!db['0788527489']) db['0788527489'] = {n:'Admin Umucyo', p:0};
           acts = d.acts || [];
@@ -148,6 +161,8 @@
             document.getElementById('stLive').innerText = "🟢 Amakuru ahita agera kuri bose";
             draw();
           }
+        } else {
+          syncSave();
         }
         if (cb) cb();
       })
@@ -157,7 +172,6 @@
       });
   }
 
-  // KUBIKA AMAKURU NGO BOSE BAYABONE
   function syncSave() {
     busy = true;
     draw();
@@ -171,7 +185,6 @@
   syncLoad();
   setInterval(function(){ syncLoad(); }, 2500);
 
-  // IBIKORWA BYOSE (BIBANZA KUVANA AMAKURU AHERUKA MBERE YO KUBIKA)
   function payAction() {
     if (pend <= 0) return;
     var val = pend; pend = 0;
