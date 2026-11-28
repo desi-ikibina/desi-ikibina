@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="rw">
 <head>
@@ -6,16 +7,16 @@
 <title>Desi - Ikibina Umucyo</title>
 <style>
   body { font-family: sans-serif; background: #f0f2f5; padding: 10px; color: #333; margin: 0; }
-  .box { max-width: 520px; margin: 10px auto; background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  h1 { color: #008080; text-align: center; font-size: 20px; margin-bottom: 4px; }
+  .box { max-width: 500px; margin: 10px auto; background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  h1 { color: #008080; text-align: center; font-size: 20px; }
   h3 { border-bottom: 1px solid #eee; padding-bottom: 4px; margin-top: 16px; color: #008080; font-size: 16px; }
   input, textarea, button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; box-sizing: border-box; }
-  button { background: #008080; color: white; border: none; font-weight: bold; cursor: pointer; }
+  button { background: #008080; color: white; border: none; font-weight: bold; }
   .yellow { background: #ffcc00; color: #000; display: block; text-align: center; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; margin: 8px 0; }
   .green { background: #198754; }
   .orange { background: #fd7e14; }
   .red { background: #dc3545; padding: 4px 8px; font-size: 12px; width: auto; }
-  .sm { padding: 4px 8px; font-size: 11px; width: auto; margin-top: 4px; border-radius: 4px; }
+  .sm { padding: 4px 8px; font-size: 11px; width: auto; margin-top: 4px; }
   .card { background: #e6f4f4; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
   .nav { display: flex; gap: 4px; background: #e9ecef; padding: 4px; border-radius: 8px; margin-bottom: 12px; }
   .nav button { flex: 1; padding: 8px 2px; background: transparent; color: #333; font-size: 12px; margin: 0; }
@@ -23,10 +24,9 @@
   table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
   th, td { padding: 8px 4px; border-bottom: 1px solid #ddd; text-align: left; }
   th { background: #008080; color: white; }
-  .cmt { background: #f8f9fa; padding: 10px; border-left: 3px solid #008080; border-radius: 6px; margin: 8px 0; font-size: 14px; }
-  .rpl { background: #eef6f6; padding: 6px 10px; border-left: 2px solid #198754; margin: 5px 0 0 15px; border-radius: 4px; font-size: 13px; }
-  .rpl-btn { background: none; color: #008080; border: none; padding: 2px 0; font-size: 12px; width: auto; text-decoration: underline; margin-top: 4px; }
-  .live { text-align: center; font-size: 12px; color: #198754; font-weight: bold; margin-bottom: 8px; }
+  .cmt { background: #f8f9fa; padding: 8px; border-left: 3px solid #008080; margin: 6px 0; font-size: 14px; }
+  .rpl { background: #eef6f6; padding: 5px 8px; border-left: 2px solid #198754; margin: 4px 0 0 12px; font-size: 13px; }
+  .rbtn { background: none; color: #008080; border: none; padding: 2px 0; font-size: 12px; width: auto; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -34,17 +34,16 @@
 <div class="box" id="p1">
   <h1>Desi - Ikibina Umucyo</h1>
   <p style="text-align:center; font-size:13px; color:#666;">Injira ukoresheje nimero yawe ibaruye mu kibina</p>
-  <input id="ph" type="tel" autocomplete="off" placeholder="Andika nimero yawe ya telefone">
-  <input id="pn" type="password" inputmode="numeric" autocomplete="off" placeholder="Andika PIN y'Ikibina">
-  <button onclick="doLogin()">Injira mu Kibina</button>
+  <input id="ph" type="tel" autocomplete="off" placeholder="Nimero yawe ya telefone">
+  <input id="pn" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN y'Ikibina">
+  <button onclick="login()">Injira mu Kibina</button>
   <p id="err" style="color:red; text-align:center; font-size:14px;"></p>
 </div>
 
 <div class="box" id="p2" style="display:none;">
   <button style="background:#6c757d; width:auto; float:right; padding:5px 10px; font-size:12px;" onclick="me='';document.getElementById('p2').style.display='none';document.getElementById('p1').style.display='block';document.getElementById('ph').value='';document.getElementById('pn').value='';">Sohoka</button>
   <h1>Desi - Ikibina Umucyo</h1>
-  <div class="live" id="stLive">🟢 Amakuru ahita agera kuri bose</div>
-  <p>Murakaza neza, <b id="who" style="color:#008080;"></b>!</p>
+  <p>Murakaza neza, <b id="who" style="color:#008080;"></b>! <small style="color:green;">(Live)</small></p>
 
   <div class="card">
     <b>Nimero y'Ikibina: 0788 527 489</b><br>
@@ -65,12 +64,10 @@
     <a id="dial" href="tel:*182*1*1*0788527489%23" class="yellow" onclick="if(Number(document.getElementById('amt').value)>0){pend=Number(document.getElementById('amt').value);document.getElementById('mbox').style.display='block';}">📱 Ishyura na MoMo Ubu</a>
     <div id="mbox" style="display:none; background:#fff9db; padding:10px; border-radius:8px;">
       Nimara kwemeza kuri MoMo, kanda hano:<br>
-      <button class="green" onclick="payAction()">✓ Namaze kwishyura</button>
+      <button class="green" onclick="if(pend>0){var v=pend;pend=0;document.getElementById('amt').value='';document.getElementById('mbox').style.display='none';load(function(){db[me].p=Number(db[me].p||0)+v;acts.unshift({n:db[me].n,a:v});save();});}">✓ Namaze kwishyura</button>
     </div>
-
     <h3>Uko Abanyamuryango Bishyura</h3>
     <table><thead><tr><th>Izina</th><th>Umusanzu</th></tr></thead><tbody id="sumTbl"></tbody></table>
-
     <h3>Imisanzu iheruka</h3>
     <table><thead><tr><th>Izina</th><th>RWF</th></tr></thead><tbody id="actTbl"></tbody></table>
   </div>
@@ -80,16 +77,15 @@
     <input id="lid" type="text" maxlength="16" placeholder="Nimero y'Indangamuntu (ID - Imibare 16)">
     <input id="lamt" type="number" placeholder="Amafaranga wifuza kuguza">
     <input id="ldate" type="date">
-    <button class="orange" onclick="loanAction()">Saba Inguzanyo</button>
-
+    <button class="orange" onclick="addLoan()">Saba Inguzanyo</button>
     <h3 style="color:#fd7e14;">Abagujije Bose</h3>
     <table><thead><tr><th style="background:#fd7e14">Uwagujije</th><th style="background:#fd7e14">ID & Itariki</th><th style="background:#fd7e14">RWF / Imiterere</th></tr></thead><tbody id="loanTbl"></tbody></table>
   </div>
 
   <div id="t3" style="display:none;">
-    <h3>Ibitekerezo by'Abanyamuryango</h3>
-    <textarea id="ctxt" rows="2" placeholder="Andika igitekerezo kigaragarira bose..."></textarea>
-    <button onclick="cmtAction()">Ohereza Igitekerezo</button>
+    <h3>Ibitekerezo</h3>
+    <textarea id="ctxt" rows="2" placeholder="Andika igitekerezo..."></textarea>
+    <button onclick="addCmt()">Ohereza</button>
     <div id="clist"></div>
   </div>
 
@@ -98,9 +94,7 @@
       <b>🔐 Admin: Andika Abanyamuryango</b>
       <input id="nn" placeholder="Amazina">
       <input id="np" type="tel" placeholder="Nimero (078...)">
-      <button class="green" onclick="addMemAction()">+ Andika Umuntu</button>
-      <textarea id="bl" rows="3" placeholder="List: Izina, Nimero"></textarea>
-      <button style="background:#343a40" onclick="bulkMemAction()">+ Emeza List</button>
+      <button class="green" onclick="addMem()">+ Andika Umuntu</button>
     </div>
     <h3>Abanyamuryango Bose</h3>
     <table><thead><tr><th>Amazina</th><th>Nimero</th><th>Siba</th></tr></thead><tbody id="memTbl"></tbody></table>
@@ -109,34 +103,24 @@
 
 <script>
   var URL_DB = "https://npoint.io";
-  var db = {
-    '0788527489': {n:'Admin Umucyo', p:0},
-    '0788000001': {n:'Habimana Jean', p:100000},
-    '0788000002': {n:'Mukamana Marie', p:50000}
-  };
-  var acts = [{n:'Habimana Jean', a:100000}, {n:'Mukamana Marie', a:50000}];
-  var loans = [];
-  var cmts = [{id:1, n:'Mukamana Marie', t:'Ubu buryo burimo umucyo!', r:[]}];
+  var db = {'0788527489':{n:'Admin Umucyo',p:0},'0788000001':{n:'Habimana Jean',p:100000},'0788000002':{n:'Mukamana Marie',p:50000}};
+  var acts = [{n:'Habimana Jean',a:100000},{n:'Mukamana Marie',a:50000}];
+  var loans = [], cmts = [{id:1,n:'Mukamana Marie',t:'Ubu buryo burimo umucyo!',r:[]}];
   var me = '', isAdm = false, pend = 0, busy = false;
 
-  function doLogin() {
+  function login() {
     var p = document.getElementById('ph').value.trim().replace(/\s+/g,'');
     var pin = document.getElementById('pn').value.trim();
-    if (!db['0788527489']) db['0788527489'] = {n:'Admin Umucyo', p:0};
-
+    if (!db['0788527489']) db['0788527489'] = {n:'Admin Umucyo',p:0};
     if (pin == '3418' && db[p]) {
-      me = p;
-      isAdm = (p == '0788527489');
+      me = p; isAdm = (p == '0788527489');
       document.getElementById('who').innerText = db[p].n;
       document.getElementById('admBox').style.display = isAdm ? 'block' : 'none';
       document.getElementById('p1').style.display = 'none';
       document.getElementById('p2').style.display = 'block';
       document.getElementById('err').innerText = '';
-      draw();
-      syncLoad();
-    } else {
-      document.getElementById('err').innerText = 'Nimero cyangwa PIN si yo!';
-    }
+      draw(); load();
+    } else { document.getElementById('err').innerText = 'Nimero cyangwa PIN si yo!'; }
   }
 
   function tab(n) {
@@ -146,59 +130,50 @@
     }
   }
 
-  function syncLoad(cb) {
+  function load(cb) {
     if (busy && !cb) return;
-    fetch(URL_DB + "?t=" + Date.now(), {cache: "no-store"})
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (d && d.db && Object.keys(d.db).length > 0) {
-          db = d.db;
-          if (!db['0788527489']) db['0788527489'] = {n:'Admin Umucyo', p:0};
-          acts = d.acts || [];
-          loans = d.loans || [];
-          cmts = d.cmts || [];
-          if (me != '') {
-            document.getElementById('stLive').innerText = "🟢 Amakuru ahita agera kuri bose";
-            draw();
-          }
-        } else {
-          syncSave();
-        }
-        if (cb) cb();
-      })
-      .catch(function(){
-        if (me != '') document.getElementById('stLive').innerText = "🟡 Biri gushaka interineti...";
-        if (cb) cb();
+    fetch(URL_DB+"?t="+Date.now()).then(function(r){return r.json();}).then(function(d){
+      if (d && d.db && Object.keys(d.db).length > 0) {
+        db = d.db; if(!db['0788527489']) db['0788527489']={n:'Admin Umucyo',p:0};
+        acts = d.acts||[]; loans = d.loans||[]; cmts = d.cmts||[];
+        if (me != '') draw();
+      } else { save(); }
+      if (cb) cb();
+    }).catch(function(){ if(cb) cb(); });
+  }
+
+  function save() {
+    busy = true; draw();
+    fetch(URL_DB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts})})
+    .then(function(){busy=false;}).catch(function(){busy=false;});
+  }
+  load(); setInterval(function(){load();}, 3000);
+
+  function addLoan() {
+    var idn=document.getElementById('lid').value.trim(), a=Number(document.getElementById('lamt').value), dt=document.getElementById('ldate').value;
+    if (idn.length<16 || a<=0 || dt=='') { alert('Uzuza ID (16), Amafaranga, n Itariki!'); return; }
+    document.getElementById('lid').value=''; document.getElementById('lamt').value=''; document.getElementById('ldate').value='';
+    load(function(){ loans.unshift({id:Date.now(),p:me,n:db[me].n,nid:idn,a:a,dt:dt,st:'Tegereje'}); save(); alert('Ubusabe bwoherejwe!'); });
+  }
+
+  function addCmt() {
+    var t=document.getElementById('ctxt').value.trim(); if(t=='') return; document.getElementById('ctxt').value='';
+    load(function(){ cmts.unshift({id:Date.now(),n:db[me].n,t:t,r:[]}); save(); });
+  }
+
+  function rpl(cid) {
+    var ans = prompt('Andika igisubizo:');
+    if (ans && ans.trim()!='') {
+      load(function(){
+        for(var i=0;i<cmts.length;i++){ if(cmts[i].id==cid){ if(!cmts[i].r)cmts[i].r=[]; cmts[i].r.push({n:db[me].n,t:ans.trim()}); break; } }
+        save();
       });
+    }
   }
 
-  function syncSave() {
-    busy = true;
-    draw();
-    fetch(URL_DB, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({db:db, acts:acts, loans:loans, cmts:cmts})
-    }).then(function(){ busy = false; }).catch(function(){ busy = false; });
+  function addMem() {
+    var n=document.getElementById('nn').value.trim(), p=document.getElementById('np').value.trim().replace(/\s+/g,'');
+    if(n!='' && p.length>=10){ document.getElementById('nn').value=''; document.getElementById('np').value=''; load(function(){ db[p]={n:n,p:0}; save(); }); }
   }
 
-  syncLoad();
-  setInterval(function(){ syncLoad(); }, 2500);
-
-  function payAction() {
-    if (pend <= 0) return;
-    var val = pend; pend = 0;
-    document.getElementById('amt').value = '';
-    document.getElementById('mbox').style.display = 'none';
-    syncLoad(function(){
-      db[me].p = Number(db[me].p || 0) + val;
-      acts.unshift({n:db[me].n, a:val});
-      syncSave();
-    });
-  }
-
-  function loanAction() {
-    var idn = document.getElementById('lid').value.trim();
-    var a = Number(document.getElementById('lamt').value);
-    var dt = document.getElementById('ldate').value;
-    if (idn.length < 16 || a <= 0 || dt == '') {
+  function draw() {
