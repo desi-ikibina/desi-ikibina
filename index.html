@@ -30,18 +30,16 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 <div class="box" id="p1">
   <h1>Desi - Ikibina Umucyo</h1>
   <p style="text-align:center;font-size:12px;color:#666;margin:0 0 8px">Hinjira gusa umunyamuryango wanditswe na Admin</p>
-  <form onsubmit="event.preventDefault();login()">
-    <input id="ph" type="tel" autocomplete="off" placeholder="Nimero yawe yanditswe" required>
-    <input id="pn" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN y'Ikibina" required>
-    <button type="submit" id="lbtn">Injira mu Kibina</button>
-  </form>
+  <input id="ph" type="tel" autocomplete="off" placeholder="Nimero yawe yanditswe">
+  <input id="pn" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN y'Ikibina">
+  <button type="button" id="lbtn" onclick="login()">Injira mu Kibina</button>
   <p id="err" style="color:red;text-align:center;font-size:13px;font-weight:bold"></p>
 </div>
 
 <div class="box" id="p2" style="display:none">
-  <button style="background:#6c757d;width:auto;float:right;padding:4px 8px;font-size:11px" onclick="me='';clearInterval(tm);p2.style.display='none';p1.style.display='block';ph.value=pn.value=''">Sohoka</button>
+  <button type="button" style="background:#6c757d;width:auto;float:right;padding:4px 8px;font-size:11px" onclick="me='';clearInterval(tm);p2.style.display='none';p1.style.display='block';ph.value=pn.value=''">Sohoka</button>
   <h1>Desi - Ikibina Umucyo</h1>
-  <div id="live" style="text-align:center;font-size:11px;color:#198754;font-weight:bold">🟡 Iri guhuza amakuru...</div>
+  <div id="live" style="text-align:center;font-size:11px;color:#198754;font-weight:bold">🟢 Ku murongo kuri bose</div>
   <p style="margin:5px 0;font-size:14px">Murakaza neza, <b id="who" style="color:#008080"></b>!</p>
   <div class="card">
     <b>MoMo y'Ikibina: 0788 527 489</b><br>
@@ -49,16 +47,16 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
     <small style="color:#fd7e14;font-weight:bold" id="ltot">Inguzanyo: 0 RWF</small>
   </div>
   <div class="nav">
-    <button class="act" id="b1" onclick="tab(1)">🏠 Imisanzu</button>
-    <button id="b2" onclick="tab(2)">💰 Inguzanyo</button>
-    <button id="b3" onclick="tab(3)">💬 Chat</button>
-    <button id="b4" onclick="tab(4)">👥 Abantu</button>
+    <button type="button" class="act" id="b1" onclick="tab(1)">🏠 Imisanzu</button>
+    <button type="button" id="b2" onclick="tab(2)">💰 Inguzanyo</button>
+    <button type="button" id="b3" onclick="tab(3)">💬 Chat</button>
+    <button type="button" id="b4" onclick="tab(4)">👥 Abantu</button>
   </div>
 
   <div id="t1">
     <h3>Ishyura na MoMo</h3>
     <input id="amt" type="number" oninput="dial.href=this.value>0?'tel:*182*1*1*0788527489*'+Math.floor(this.value)+'%23':'#'" placeholder="Amafaranga wishyura (RWF)">
-    <a id="dial" href="#" class="ylw" onclick="var a=Math.floor(+amt.value);if(a<=0){alert('Andika amafaranga');return false}db[me].p+=a;acts.unshift({n:db[me].n,a:a});amt.value='';pok.style.display='block';setTimeout(()=>pok.style.display='none',5000);push()">📱 Ishyura na MoMo Ubu</a>
+    <a id="dial" href="#" class="ylw" onclick="var a=Math.floor(+amt.value);if(a<=0){alert('Andika amafaranga');return false}db[me].p+=a;acts.unshift({n:db[me].n,a:a});amt.value='';pok.style.display='block';setTimeout(function(){pok.style.display='none'},5000);push()">📱 Ishyura na MoMo Ubu</a>
     <div id="pok" style="display:none;background:#d1e7dd;color:#0f5132;padding:7px;border-radius:7px;font-size:12px;font-weight:bold;text-align:center">✅ Byivivuye! Shyiramo PIN ya MoMo wemeze.</div>
     <h3>Uko Bishyura</h3><table><thead><tr><th>Izina</th><th>Umusanzu</th></tr></thead><tbody id="sumTbl"></tbody></table>
     <h3>Imisanzu iheruka</h3><table><thead><tr><th>Izina</th><th>RWF</th></tr></thead><tbody id="actTbl"></tbody></table>
@@ -67,25 +65,26 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
   <div id="t2" style="display:none">
     <h3 style="color:#fd7e14">Saba Inguzanyo</h3>
     <input id="lid" maxlength="16" placeholder="Indangamuntu (Imibare 16)"><input id="lamt" type="number" placeholder="Amafaranga"><input id="ldate" type="date">
-    <button class="org" onclick="if(lid.value.trim().length!=16)return alert('ID igomba kuba imibare 16');if(+lamt.value<=0||!ldate.value)return alert('Uzuza byose');loans.unshift({n:db[me].n,nid:lid.value.trim(),a:+lamt.value,dt:ldate.value,st:'Itegereje'});lid.value=lamt.value=ldate.value='';push()">Saba Inguzanyo</button>
+    <button type="button" class="org" onclick="if(lid.value.trim().length!=16)return alert('ID igomba kuba imibare 16');if(+lamt.value<=0||!ldate.value)return alert('Uzuza byose');loans.unshift({n:db[me].n,nid:lid.value.trim(),a:+lamt.value,dt:ldate.value,st:'Itegereje'});lid.value=lamt.value=ldate.value='';push()">Saba Inguzanyo</button>
     <h3 style="color:#fd7e14">Abagujije</h3><table><thead><tr><th style="background:#fd7e14">Izina</th><th style="background:#fd7e14">ID & Itariki</th><th style="background:#fd7e14">RWF</th></tr></thead><tbody id="loanTbl"></tbody></table>
   </div>
 
   <div id="t3" style="display:none">
     <h3>Chat y'Abanyamuryango</h3>
     <div class="chat" id="clist"></div>
-    <form onsubmit="event.preventDefault();if(ctxt.value.trim()){cmts.push({ph:me,n:db[me].n,t:ctxt.value.trim(),hr:new Date().toTimeString().slice(0,5)});ctxt.value='';push();clist.scrollTop=clist.scrollHeight}" style="display:flex;gap:5px">
-      <input id="ctxt" autocomplete="off" placeholder="Andika ubutumwa..." style="margin:0;flex:1"><button type="submit" style="width:auto;margin:0;padding:0 14px">➤</button>
-    </form>
+    <div style="display:flex;gap:5px">
+      <input id="ctxt" autocomplete="off" placeholder="Andika ubutumwa..." style="margin:0;flex:1">
+      <button type="button" onclick="if(ctxt.value.trim()){cmts.push({ph:me,n:db[me].n,t:ctxt.value.trim(),hr:new Date().toTimeString().slice(0,5)});ctxt.value='';push();clist.scrollTop=clist.scrollHeight}" style="width:auto;margin:0;padding:0 14px">➤</button>
+    </div>
   </div>
 
   <div id="t4" style="display:none">
     <div id="admBox" style="display:none;background:#f8f9fa;padding:8px;border:1px dashed #333;border-radius:7px;margin-bottom:7px">
-      <b>🔐 Admin: Andika Abanyamuryango (Ni bo bonyine bemerewe kwinjira)</b>
+      <b>🔐 Admin: Andika Abanyamuryango</b>
       <input id="nn" placeholder="Amazina"><input id="np" type="tel" placeholder="Nimero ya telefone">
-      <button class="grn" onclick="var p=cln(np.value);if(!nn.value.trim()||p.length<10)return alert('Uzuza neza');db[p]={n:nn.value.trim(),p:db[p]?db[p].p:0};nn.value=np.value='';push()">+ Andika Umunyamuryango</button>
-      <textarea id="bl" rows="2" placeholder="Cyangwa benshi: Izina, Nimero"></textarea>
-      <button style="background:#343a40" onclick="bl.value.split('\n').forEach(l=>{var a=l.split(',');if(a.length>=2){var p=cln(a);if(a.trim()&&p.length>=10)db[p]={n:a.trim(),p:db[p]?db[p].p:0}}});bl.value='';push()">+ Emeza List</button>
+      <button type="button" class="grn" onclick="var p=cln(np.value);if(!nn.value.trim()||p.length<10)return alert('Uzuza neza');db[p]={n:nn.value.trim(),p:db[p]?db[p].p:0};nn.value=np.value='';push()">+ Andika Umunyamuryango</button>
+      <textarea id="bl" rows="2" placeholder="Benshi: Izina, Nimero"></textarea>
+      <button type="button" style="background:#343a40" onclick="bl.value.split('\n').forEach(function(l){var a=l.split(',');if(a.length>=2){var p=cln(a);if(a.trim()&&p.length>=10)db[p]={n:a.trim(),p:db[p]?db[p].p:0}}});bl.value='';push()">+ Emeza List</button>
     </div>
     <h3>Abanyamuryango (<span id="mCnt">0</span>)</h3>
     <table><thead><tr><th>Amazina</th><th>Nimero</th><th>Vamo</th></tr></thead><tbody id="memTbl"></tbody></table>
@@ -97,6 +96,6 @@ var U="https://firebaseio.com",ADM='0788527489',PIN='3418',me='',adm=0,tm;
 var db={'0788527489':{n:'Admin Umucyo',p:0}},acts=[],loans=[],cmts=[];
 function cln(s){var p=s.replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
 function tab(n){for(var i=1;i<=4;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight}
-function login(){var p=cln(ph.value);if(pn.value.trim()!=PIN)return err.innerText='PIN si yo!';lbtn.innerText='Iri kugenzura...';err.innerText='';fetch(U).then(r=>r.json()).then(x=>{lbtn.innerText='Injira mu Kibina';if(x&&x.db){db=x.db;acts=x.acts||[];loans=x.loans||[];cmts=x.cmts||[]}if(!db[ADM])db[ADM]={n:'Admin Umucyo',p:0};if(!db[p])return err.innerText='⛔ Ntabwo wanditse muri App! Banza wandikwe na Admin.';me=p;adm=(p==ADM);who.innerText=db[p].n;admBox.style.display=adm?'block':'none';p1.style.display='none';p2.style.display='block';draw();if(adm&&(!x||!x.db))push();clearInterval(tm);tm=setInterval(pull,2500)}).catch(()=>{lbtn.innerText='Injira mu Kibina';err.innerText='Reba internet yawe cyangwa Firebase Rules.'})}
-function pull(){fetch(U).then(r=>r.json()).then(x=>{if(x&&x.db){if(me&&!x.db[me]){alert('Wavanywe mu kibina.');me='';clearInterval(tm);p2.style.display='none';p1.style.display='block';return}db=x.db;acts=x.acts||[];loans=x.loans||[];cmts=x.cmts||[];live.innerText='🟢 Byageze kuri bose';draw()}}).catch(()=>live.innerText='🟠 Internet yacitse')}
-function push(){var o={db,acts,loans,cmts};draw();fetch(U,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0;live.innerText='🟢 Byageze kuri bose'}).catch(()=>live.innerText='🔴 Reba Firebase Rules')}
+function login(){var p=cln(ph.value);if(!p)return err.innerText='Andika nimero!';if(pn.value.trim()!=PIN)return err.innerText='PIN si yo!';lbtn.innerText='...';err.innerText='';fetch(U).then(function(r){return r.json()}).then(function(x){lbtn.innerText='Injira mu Kibina';if(x&&x.db){db=x.db;acts=x.acts||[];loans=x.loans||[];cmts=x.cmts||[]}if(!db[ADM])db[ADM]={n:'Admin Umucyo',p:0};if(!db[p])return err.innerText='⛔ Ntabwo wanditse muri App!';me=p;adm=(p==ADM);who.innerText=db[p].n;admBox.style.display=adm?'block':'none';p1.style.display='none';p2.style.display='block';draw();if(adm&&(!x||!x.db))push();clearInterval(tm);tm=setInterval(pull,2500)}).catch(function(){lbtn.innerText='Injira mu Kibina';err.innerText='Reba internet yawe.'})}
+function pull(){fetch(U).then(function(r){return r.json()}).then(function(x){if(x&&x.db){if(me&&!x.db[me]){alert('Wavanywe mu kibina.');me='';clearInterval(tm);p2.style.display='none';p1.style.display='block';return}db=x.db;acts=x.acts||[];loans=x.loans||[];cmts=x.cmts||[];live.innerText='🟢 Byageze kuri bose';draw()}}).catch(function(){live.innerText='🟠 Internet yacitse'})}
+function push(){var o={db:db,acts:acts,loans:loans,cmts:cmts};draw();fetch(U,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;live.innerText='🟢 Byageze kuri bose'}).catch(function(){live.innerText='🔴 Byanze'})}
