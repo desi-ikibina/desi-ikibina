@@ -27,7 +27,8 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 </head>
 <body>
 <div class="box" id="p1">
-  <h1>Desi - Ikibina Umucyo</h1>
+  <div style="text-align:center;background:#e6f4f4;padding:15px;border-radius:10px;margin-bottom:12px"><div style="font-size:48px">💰💵</div><b style="font-size:22px;color:#008080">WELCOME TO<br>DESI-IKIBINA</b></div>
+
   <form onsubmit="event.preventDefault();login()">
     <input id="ph" type="tel" placeholder="Nimero yawe ya telefone" required>
     <input id="pn" type="password" inputmode="numeric" placeholder="PIN y'Ikibina" required>
@@ -98,4 +99,3 @@ function push(){draw();fetch(URL_DB,{method:'PUT',headers:{'Content-Type':'appli
 function pull(cb){fetch(URL_DB+'?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{if(!x||!x.db){push();if(cb)cb();return}if(me&&!x.db[me]){alert('Wavanywe mu kibina');me='';clearInterval(tm);p2.style.display='none';p1.style.display='block';return}db=x.db;if(!db[ADM])db[ADM]={n:'Admin Umucyo',p:0};acts=x.acts||[];loans=x.loans||[];cmts=x.cmts||[];draw();live.innerText='🟢 Ku murongo';if(cb)cb()}).catch(()=>{live.innerText='🟠 Offline';if(cb)cb()})}
 </script>
 </body>
-</html>
