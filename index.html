@@ -87,21 +87,21 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
       <input id="nn" placeholder="Amazina"><input id="np" type="tel" placeholder="Nimero ya telefone">
       <button class="grn" onclick="var p=cln(np.value);if(!nn.value.trim()||p.length<10)return alert('Uzuza neza');db[p]={n:nn.value.trim(),p:db[p]?db[p].p:0};nn.value=np.value='';push()">+ Andika</button>
       <textarea id="bl" rows="2" placeholder="Benshi: Izina, Nimero"></textarea>
-      <button style="background:#343a40" onclick="bl.value.split('\n').forEach(l=>{var a=l.split(',');if(a.length>=2){var p=cln(a[1]);if(a[0].trim()&&p.length>=10)db[p]={n:a[0].trim(),p:db[p]?db[p].p:0}}});bl.value='';push()">+ Emeza List</button>
+      <button style="background:#343a40" onclick="bl.value.split('\n').forEach(l=>{var a=l.split(',');if(a.length>=2){var p=cln(a);if(a.trim()&&p.length>=10)db[p]={n:a.trim(),p:db[p]?db[p].p:0}}});bl.value='';push()">+ Emeza List</button>
     </div>
     <h3>Abanyamuryango (<span id="mCnt">0</span>)</h3>
     <table><thead><tr><th>Amazina</th><th>Nimero</th><th>Vamo</th></tr></thead><tbody id="memTbl"></tbody></table>
   </div>
 </div>
 <script>
-var URL_DB="https://firebaseio.com",ADM='0788527489',PIN_ADM='9999',PIN_MEM='3418',me='',adm=0,tm;
+var URL_DB="https://des-ikibina-default-rtdb.firebaseio.com",ADM='0788527489',PIN_ADM='9999',PIN_MEM='3418',me='',adm=0,tm;
 var db={'0788527489':{n:'Admin Desi',p:0}},acts=[],loans=[],cmts=[];
 function cln(s){var p=s.replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
 function tab(n){for(var i=1;i<=4;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight}
-function login(){var p=cln(ph.value),pin=pn.value.trim();if(p==ADM&&pin!=PIN_ADM)return err.innerText='PIN ya Admin si yo!';if(p!=ADM&&pin!=PIN_MEM)return err.innerText='PIN y\'Ikibina si yo!';err.innerText='Iri kugenzura...';pull(()=>{if(!db[p])return err.innerText='Nimero yawe ntiyanditse mu kibina!';me=p;adm=(p==ADM);who.innerText=db[p].n;admBox.style.display=adm?'block':'none';p1.style.display='none';p2.style.display='block';err.innerText='';draw();clearInterval(tm);tm=setInterval(pull,3000)})}
+function login(){var p=cln(ph.value),pin=pn.value.trim();if(p==ADM&&pin!=PIN_ADM)return err.innerText='PIN ya Admin si yo!';if(p!=ADM&&pin!=PIN_MEM)return err.innerText='PIN y\'Ikibina si yo!';err.innerText='Iri kugenzura...';pull(()=>{if(!db[p])return err.innerText='Nimero yawe ntiyanditse mu kibina!';me=p;adm=(p==ADM);who.innerText=db[p].n;admBox.style.display=adm?'block':'none';p1.style.display='none';p2.style.display='block';err.innerText='';push();clearInterval(tm);tm=setInterval(pull,3500)})}
 function draw(){var tot=0,lt=0,s='',m='',c=0;for(var k in db){c++;tot+=(+db[k].p||0);s+='<tr><td>'+db[k].n+'</td><td><b>'+(+db[k].p||0).toLocaleString()+' RWF</b></td></tr>';m+='<tr><td>'+db[k].n+'</td><td>'+k+'</td><td>'+(adm&&k!=ADM?'<button class="red" onclick="if(confirm(\'Kura?\')){delete db[\''+k+'\'];push()}">X</button>':'-')+'</td></tr>'}sumTbl.innerHTML=s;memTbl.innerHTML=m;mCnt.innerText=c;bal.innerText=tot.toLocaleString()+' RWF';var ac='';acts.slice(0,15).forEach(x=>{ac+='<tr><td>'+x.n+'</td><td>'+(+x.a).toLocaleString()+'</td></tr>'});actTbl.innerHTML=ac;var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);ln+='<tr><td><b>'+x.n+'</b><br><small>'+x.st+'</small></td><td><small>'+x.nid+'<br>'+x.dt+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button><button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';var ch='';cmts.slice(-25).forEach(x=>{ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+x.n+' • '+x.hr+'</small>'+x.t+'</div>'});clist.innerHTML=ch}
-function push(){draw();fetch(URL_DB+'/ikibina.json',{method:'PUT',body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts})}).then(()=>live.innerText='🟢 Bihujwe').catch(()=>live.innerText='🔴 Offline')}
-function pull(cb){fetch(URL_DB+'/ikibina.json').then(r=>r.json()).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[]}live.innerText='🟢 Bihujwe';if(me)draw();if(cb)cb()}).catch(()=>{live.innerText='🔴 Offline';if(cb)cb()})}
+function push(){draw();fetch(URL_DB+'/ikibina.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts})}).then(r=>{if(!r.ok)throw new Error(r.status);live.innerText='🟢 Bihujwe neza'}).catch(e=>live.innerText='🔴 Offline ('+e.message+')')}
+function pull(cb){fetch(URL_DB+'/ikibina.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[]}live.innerText='🟢 Bihujwe neza';if(me)draw();if(cb)cb()}).catch(e=>{live.innerText='🔴 Offline ('+e.message+')';if(cb)cb()})}
 </script>
 </body>
 </html>
