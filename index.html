@@ -2,14 +2,14 @@
 <html lang="rw">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Desi - Ikibina Umucyo</title>
+<title>Desi-ikibina</title>
 <style>
 body{font-family:sans-serif;background:#f0f2f5;padding:10px;color:#333;margin:0}
 .box{max-width:450px;margin:10px auto;background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .wlc{text-align:center;background:#e6f4f4;padding:16px 10px;border-radius:10px;margin-bottom:12px;border:1px solid #cce7e7}
 .wlc div{font-size:48px;line-height:1.1;margin-bottom:5px}
-.wlc b{font-size:23px;color:#008080;display:block;letter-spacing:.5px}
-h1{color:#008080;text-align:center;font-size:19px;margin:0 0 8px}
+.wlc b{font-size:24px;color:#008080;display:block;letter-spacing:.5px}
+h1{color:#008080;text-align:center;font-size:20px;margin:0 0 8px}
 h3{border-bottom:1px solid #eee;padding-bottom:3px;margin:10px 0 6px;color:#008080;font-size:14px}
 input,textarea,button{width:100%;padding:9px;margin:4px 0;border-radius:7px;border:1px solid #ccc;font-size:14px;box-sizing:border-box}
 button{background:#008080;color:#fff;border:none;font-weight:bold;cursor:pointer}
@@ -33,7 +33,6 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
   <div class="wlc">
     <div>💰💵</div>
     <b>WELCOME TO<br>DESI-IKIBINA</b>
-    <small style="color:#555;font-weight:bold">Ikibina Umucyo</small>
   </div>
   <form onsubmit="event.preventDefault();login()">
     <input id="ph" type="tel" placeholder="Nimero yawe ya telefone" required>
@@ -44,7 +43,7 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 </div>
 <div class="box" id="p2" style="display:none">
   <button style="background:#6c757d;width:auto;float:right;padding:4px 8px;font-size:11px" onclick="me='';clearInterval(tm);p2.style.display='none';p1.style.display='block';ph.value=pn.value=''">Sohoka</button>
-  <h1>Desi - Ikibina Umucyo</h1>
+  <h1>Desi-ikibina</h1>
   <div id="live" style="text-align:center;font-size:11px;color:#198754;font-weight:bold">🟡 Iri guhuza...</div>
   <p style="margin:5px 0;font-size:14px">Murakaza neza, <b id="who" style="color:#008080"></b>!</p>
   <div class="card">
@@ -96,12 +95,13 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 </div>
 <script>
 var URL_DB="https://firebaseio.com",ADM='0788527489',PIN_ADM='9999',PIN_MEM='3418',me='',adm=0,tm;
-var db={'0788527489':{n:'Admin Umucyo',p:0}},acts=[],loans=[],cmts=[];
+var db={'0788527489':{n:'Admin Desi',p:0}},acts=[],loans=[],cmts=[];
 function cln(s){var p=s.replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
 function tab(n){for(var i=1;i<=4;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight}
 function login(){var p=cln(ph.value),pin=pn.value.trim();if(p==ADM&&pin!=PIN_ADM)return err.innerText='PIN ya Admin si yo!';if(p!=ADM&&pin!=PIN_MEM)return err.innerText='PIN y\'Ikibina si yo!';err.innerText='Iri kugenzura...';pull(()=>{if(!db[p])return err.innerText='Nimero yawe ntiyanditse mu kibina!';me=p;adm=(p==ADM);who.innerText=db[p].n;admBox.style.display=adm?'block':'none';p1.style.display='none';p2.style.display='block';err.innerText='';draw();clearInterval(tm);tm=setInterval(pull,3000)})}
 function draw(){var tot=0,lt=0,s='',m='',c=0;for(var k in db){c++;tot+=(+db[k].p||0);s+='<tr><td>'+db[k].n+'</td><td><b>'+(+db[k].p||0).toLocaleString()+' RWF</b></td></tr>';m+='<tr><td>'+db[k].n+'</td><td>'+k+'</td><td>'+(adm&&k!=ADM?'<button class="red" onclick="if(confirm(\'Kura?\')){delete db[\''+k+'\'];push()}">X</button>':'-')+'</td></tr>'}sumTbl.innerHTML=s;memTbl.innerHTML=m;mCnt.innerText=c;bal.innerText=tot.toLocaleString()+' RWF';var ac='';acts.slice(0,15).forEach(x=>{ac+='<tr><td>'+x.n+'</td><td>'+(+x.a).toLocaleString()+'</td></tr>'});actTbl.innerHTML=ac;var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);ln+='<tr><td><b>'+x.n+'</b><br><small>'+x.st+'</small></td><td><small>'+x.nid+'<br>'+x.dt+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button><button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';var ch='';cmts.slice(-25).forEach(x=>{ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+x.n+' • '+x.hr+'</small>'+x.t+'</div>'});clist.innerHTML=ch}
-function push(){draw();if(URL_DB=="https://firebaseio.com")return;fetch(URL_DB+'/ikibina.json',{method:'PUT',body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts})}).then(()=>live.innerText='🟢 Bihujwe').catch(()=>live.innerText='🔴 Offline')}
-function pull(cb){if(URL_DB=="https://firebaseio.com"){live.innerText='🟠 Demo Mode';if(cb)cb();return}fetch(URL_DB+'/ikibina.json').then(r=>r.json()).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[]}live.innerText='🟢 Bihujwe';if(me)draw();if(cb)cb()}).catch(()=>{live.innerText='🔴 Offline';if(cb)cb()})}
+function push(){draw();fetch(URL_DB+'/ikibina.json',{method:'PUT',body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts})}).then(()=>live.innerText='🟢 Bihujwe').catch(()=>live.innerText='🔴 Offline')}
+function pull(cb){fetch(URL_DB+'/ikibina.json').then(r=>r.json()).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[]}live.innerText='🟢 Bihujwe';if(me)draw();if(cb)cb()}).catch(()=>{live.innerText='🔴 Offline';if(cb)cb()})}
 </script>
 </body>
+</html>
