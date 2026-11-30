@@ -7,7 +7,7 @@
 body{font-family:sans-serif;background:#f0f2f5;padding:10px;color:#333;margin:0}
 .box{max-width:450px;margin:10px auto;background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .wlc{text-align:center;background:#e6f4f4;padding:16px 10px;border-radius:10px;margin-bottom:12px;border:1px solid #cce7e7}
-.wlc div{font-size:48px;line-height:1.1;margin-bottom:5px}
+.wlc svg{width:180px;max-width:100%;height:auto;display:block;margin:6px auto 0}
 .wlc b{font-size:24px;color:#008080;display:block;letter-spacing:.5px}
 h1{color:#008080;text-align:center;font-size:20px;margin:0 0 8px}
 h3{border-bottom:1px solid #eee;padding-bottom:3px;margin:10px 0 6px;color:#008080;font-size:14px}
@@ -30,23 +30,64 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 .supbox{background:#fff8e1;padding:8px;border:1px dashed #b8860b;border-radius:7px;margin-bottom:8px}
 .lbl{display:flex;align-items:center;gap:6px;font-size:13px;margin:6px 0}
 .lbl input{width:auto;margin:0}
+#p2{position:relative;isolation:isolate;overflow:hidden}
+.wm{position:absolute;top:50%;left:50%;width:300px;max-width:80%;height:auto;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:-1}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="emblem" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="#1b5e20" stroke-width="5"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#008080" stroke-width="1.5"/>
+      <!-- four hands joined in a circle -->
+      <g fill="none" stroke-width="16" stroke-linecap="round">
+        <path d="M139.85 52.51 A62 62 0 0 1 139.85 147.49" stroke="#1b5e20"/>
+        <path d="M147.5 139.85 A62 62 0 0 1 52.5 139.85" stroke="#008080"/>
+        <path d="M60.15 147.49 A62 62 0 0 1 60.15 52.51" stroke="#1b5e20"/>
+        <path d="M52.5 60.15 A62 62 0 0 1 147.5 60.15" stroke="#008080"/>
+      </g>
+      <g fill="#fff" stroke="#1b5e20" stroke-width="3">
+        <circle cx="143.8" cy="143.8" r="7.5"/>
+        <circle cx="56.2" cy="143.8" r="7.5"/>
+        <circle cx="56.2" cy="56.2" r="7.5"/>
+        <circle cx="143.8" cy="56.2" r="7.5"/>
+      </g>
+      <!-- gold coin -->
+      <circle cx="100" cy="100" r="35" fill="#d4af37" stroke="#b8860b" stroke-width="3"/>
+      <circle cx="100" cy="100" r="28" fill="none" stroke="#f3e08a" stroke-width="2"/>
+      <!-- sprout -->
+      <path d="M100 122 L100 94" stroke="#1b5e20" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M100 108 C86 108 80 98 82 90 C94 90 100 98 100 108Z" fill="#2e7d32"/>
+      <path d="M100 98 C114 98 120 88 118 80 C106 80 100 88 100 98Z" fill="#1b5e20"/>
+    </symbol>
+  </defs>
+</svg>
 <div class="box" id="p1">
   <div class="wlc">
-    <div>💰💵</div>
-    <b>WELCOME TO<br>DESI-IKIBINA</b>
+    <b style="font-size:15px">WELCOME TO</b>
+    <svg viewBox="0 0 300 268" role="img" aria-label="Desi-ikibina logo">
+      <use href="#emblem" x="50" y="0" width="200" height="200"/>
+      <text x="150" y="232" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="bold"><tspan fill="#1b5e20">DESI-</tspan><tspan fill="#d4af37">ikibina</tspan></text>
+      <text x="150" y="254" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#1b5e20">Ikizere, Igihe, Umwanya w'amafaranga yawe</text>
+    </svg>
   </div>
-  <form onsubmit="event.preventDefault();login()">
-    <input id="ph" type="tel" placeholder="Nimero yawe ya telefone" required>
-    <input id="pn" type="password" inputmode="numeric" placeholder="PIN y'Ikibina" required>
-    <button type="submit">Injira mu Kibina</button>
+  <div class="nav" style="margin-bottom:10px">
+    <button type="button" class="act" id="mIn" onclick="setMode('in')">Injira</button>
+    <button type="button" id="mAct" onclick="setMode('act')">Emeza Konti (Shyiraho Password)</button>
+  </div>
+  <form onsubmit="event.preventDefault();submitAuth()">
+    <input id="ph" type="tel" autocomplete="username" placeholder="Nimero ya telefone" required>
+    <input id="pw" type="password" minlength="6" autocomplete="current-password" placeholder="Umubare w'ibanga (Password, nibura 6)" required>
+    <input id="pw2" type="password" minlength="6" autocomplete="new-password" placeholder="Subiramo Password" style="display:none">
+    <p id="hint" style="display:none;font-size:12px;color:#555;margin:4px 0">Koresha nimero Admin yakwandikishijeho. Hitamo password yawe bwite uzajya ukoresha winjira.</p>
+    <button type="submit" id="goBtn">Injira mu Kibina</button>
   </form>
   <p id="err" style="color:red;text-align:center;font-size:13px;font-weight:bold"></p>
 </div>
 <div class="box" id="p2" style="display:none">
-  <button style="background:#6c757d;width:auto;float:right;padding:4px 8px;font-size:11px" onclick="me='';adm=false;sup=false;clearInterval(tm);p2.style.display='none';p1.style.display='block';ph.value=pn.value='';tab(1)">Sohoka</button>
+  <svg class="wm" viewBox="0 0 200 200" aria-hidden="true"><use href="#emblem" width="200" height="200"/></svg>
+  <button style="background:#6c757d;width:auto;float:right;padding:4px 8px;font-size:11px" onclick="logout()">Sohoka</button>
   <h1>Desi-ikibina</h1>
   <div id="live" style="text-align:center;font-size:11px;color:#198754;font-weight:bold">🟡 Iri guhuza...</div>
   <p style="margin:5px 0;font-size:14px">Murakaza neza, <b id="who" style="color:#008080"></b>! <span id="roleTag" style="font-size:11px"></span></p>
@@ -124,8 +165,23 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
     </div>
   </div>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-var URL_DB="https://des-ikibina-default-rtdb.firebaseio.com",ADM='0788527489',PIN_ADM='9999',PIN_MEM='3418',me='',adm=false,sup=false,tm;
+const firebaseConfig = {
+  apiKey: "AIzaSyB4XqsWjrShEFMUgXw_-NvlVdUmimM51qs",
+  authDomain: "des-ikibina.firebaseapp.com",
+  databaseURL: "https://des-ikibina-default-rtdb.firebaseio.com",
+  projectId: "des-ikibina",
+  storageBucket: "des-ikibina.firebasestorage.app",
+  messagingSenderId: "397717861860",
+  appId: "1:397717861860:web:2152d60a1da61ac0f103f1",
+  measurementId: "G-1KR4SMWN2T"
+};
+firebase.initializeApp(firebaseConfig);
+var auth=firebase.auth();
+auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(function(){});
+var URL_DB=firebaseConfig.databaseURL,ADM='0788527489',DOM='@desi-ikibina.rw',MSG_NOREG='Nimero yawe ntiyanditse mu kibina. Banza ubwire Admin akwandike.',me='',adm=false,sup=false,tm,mode='in',busy=false;
 var DEF_CFG={momo:ADM,momoName:'',bankOn:false,bankName:'',bankAcc:'',bankAccName:''};
 var db={'0788527489':{n:'Admin Desi',p:0,isAdmin:true}},acts=[],loans=[],cmts=[],cfg=Object.assign({},DEF_CFG);
 function cln(s){var p=String(s||'').replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
@@ -142,7 +198,49 @@ function setAdmin(k,v){if(me!=ADM||k==ADM||!db[k])return;if(v)db[k].isAdmin=true
 function delMem(k){if(!adm||k==ADM||!db[k])return;if(db[k].isAdmin&&me!=ADM)return alert('Nyiri urubuga ni we wenyine ushobora gukura Admin.');if(confirm('Kura?')){delete db[k];push()}}
 function addMem(){var p=cln(np.value);if(!nn.value.trim()||p.length<10)return alert('Uzuza neza');if(p==ADM)return alert('Iyi nimero ni iya Nyiri urubuga.');var o=db[p];db[p]={n:nn.value.trim(),p:o?o.p:0};if(o&&o.isAdmin)db[p].isAdmin=true;nn.value=np.value='';push()}
 function addBulk(){bl.value.split('\n').forEach(l=>{var a=l.split(',');if(a.length>=2){var p=cln(a[1]),n=a[0].trim();if(n&&p.length>=10&&p!=ADM){var o=db[p];db[p]={n:n,p:o?o.p:0};if(o&&o.isAdmin)db[p].isAdmin=true}}});bl.value='';push()}
-function login(){var p=cln(ph.value),pin=pn.value.trim();if(p==ADM&&pin!=PIN_ADM)return err.innerText='PIN ya Admin si yo!';if(pin!=PIN_MEM&&pin!=PIN_ADM)return err.innerText='PIN y\'Ikibina si yo!';err.innerText='Iri kugenzura...';pull(()=>{if(!db[p])return err.innerText='Nimero yawe ntiyanditse mu kibina!';if(pin==PIN_ADM&&!isAdm(p))return err.innerText='PIN ya Admin si yo!';me=p;adm=isAdm(p);sup=(p==ADM);who.innerText=db[p].n;p1.style.display='none';p2.style.display='block';err.innerText='';fillSettings();tab(1);push();clearInterval(tm);tm=setInterval(pull,3500)})}
+function setMode(m){mode=m;mIn.className=m=='in'?'act':'';mAct.className=m=='act'?'act':'';pw2.style.display=m=='act'?'block':'none';hint.style.display=m=='act'?'block':'none';goBtn.innerText=m=='act'?'Emeza Konti':'Injira mu Kibina';pw.autocomplete=m=='act'?'new-password':'current-password';err.innerText=''}
+function authMsg(e){var c=e&&e.code||'';
+if(c=='auth/email-already-in-use')return 'Iyi konti isanzwe yemejwe. Hitamo "Injira".';
+if(c=='auth/invalid-credential'||c=='auth/wrong-password'||c=='auth/user-not-found'||c=='auth/invalid-login-credentials')return 'Nimero cyangwa password si byo. Niba ari ubwa mbere, hitamo "Emeza Konti".';
+if(c=='auth/too-many-requests')return 'Wagerageje kenshi. Gerageza nyuma gato.';
+if(c=='auth/network-request-failed')return 'Ntibishobotse guhuza na interineti.';
+if(c=='auth/weak-password')return 'Password ni ngufi cyane (nibura inyuguti 6).';
+if(c=='auth/operation-not-allowed')return 'Email/Password ntiyemewe muri Firebase. Menyesha Nyiri urubuga.';
+return 'Habaye ikibazo: '+(c||(e&&e.message)||'')}
+async function tok(){var u=auth.currentUser;if(!u)throw new Error('401');return u.getIdToken()}
+async function fetchDb(){var t=await tok();var r=await fetch(URL_DB+'/ikibina.json?auth='+encodeURIComponent(t),{cache:'no-store'});if(!r.ok){var e=new Error(r.status);e.status=r.status;throw e}return r.json()}
+function applyData(d){if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[];cfg=Object.assign({},DEF_CFG,d.cfg||{})}ensureSuper()}
+function resetState(){db={};db[ADM]={n:'Admin Desi',p:0,isAdmin:true};acts=[];loans=[];cmts=[];cfg=Object.assign({},DEF_CFG)}
+async function dropUser(isNew){try{if(isNew&&auth.currentUser)await auth.currentUser.delete();else await auth.signOut()}catch(x){try{await auth.signOut()}catch(y){}}}
+async function submitAuth(){
+if(busy)return;
+var p=cln(ph.value),pass=pw.value;
+if(p.length<10)return err.innerText='Andika nimero ya telefone yuzuye.';
+if(pass.length<6)return err.innerText='Password igomba kuba nibura inyuguti 6.';
+if(mode=='act'&&pass!=pw2.value)return err.innerText='Password zombi ntizihura.';
+busy=true;goBtn.disabled=true;err.innerText='Iri kugenzura...';
+var email=p+DOM,isNew=false;
+try{
+if(mode=='act'){await auth.createUserWithEmailAndPassword(email,pass);isNew=true}
+else await auth.signInWithEmailAndPassword(email,pass)
+}catch(e){busy=false;goBtn.disabled=false;err.innerText=authMsg(e);return}
+try{await enter(p,isNew)}finally{busy=false;goBtn.disabled=false}}
+async function enter(p,isNew){
+var d;
+try{d=await fetchDb()}catch(e){await dropUser(isNew);err.innerText=(e.status==401||e.status==403)?MSG_NOREG:'Ntibishobotse gusoma amakuru. Ongera ugerageze.';return false}
+var reg=(d&&d.db)||{};
+if(p!=ADM&&!reg[p]){await dropUser(isNew);err.innerText=MSG_NOREG;return false}
+applyData(d);
+me=p;adm=isAdm(p);sup=(p==ADM);who.innerText=db[p].n;
+p1.style.display='none';p2.style.display='block';err.innerText='';pw.value=pw2.value='';
+fillSettings();tab(1);if(sup)push();else draw();
+clearInterval(tm);tm=setInterval(pull,3500);return true}
+function logout(msg){
+clearInterval(tm);me='';adm=false;sup=false;resetState();
+auth.signOut().catch(function(){});
+['sumTbl','memTbl','actTbl','loanTbl','clist','admTbl','payBox','bankLine','selAdm'].forEach(function(i){document.getElementById(i).innerHTML=''});
+bal.innerText='0 RWF';ltot.innerText='Inguzanyo: 0 RWF';momoLine.innerText="MoMo y'Ikibina";mCnt.innerText='0';
+fillSettings();p2.style.display='none';p1.style.display='block';ph.value=pw.value=pw2.value=amt.value='';tab(1);setMode('in');err.innerText=typeof msg=='string'?msg:''}
 function draw(){
 adm=isAdm(me);sup=(me==ADM);
 admBox.style.display=adm?'block':'none';b5.style.display=sup?'block':'none';
@@ -169,8 +267,15 @@ var ac='';acts.slice(0,15).forEach(x=>{ac+='<tr><td>'+esc(x.n)+'</td><td>'+(+x.a
 var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);ln+='<tr><td><b>'+esc(x.n)+'</b><br><small>'+esc(x.st)+'</small></td><td><small>'+esc(x.nid)+'<br>'+esc(x.dt)+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button><button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});
 loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';
 var ch='';cmts.slice(-25).forEach(x=>{ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+esc(x.n)+' • '+esc(x.hr)+'</small>'+esc(x.t)+'</div>'});clist.innerHTML=ch}
-function push(){ensureSuper();draw();fetch(URL_DB+'/ikibina.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts,cfg:cfg})}).then(r=>{if(!r.ok)throw new Error(r.status);live.innerText='🟢 Bihujwe neza'}).catch(e=>live.innerText='🔴 Offline ('+e.message+')')}
-function pull(cb){fetch(URL_DB+'/ikibina.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[];cfg=Object.assign({},DEF_CFG,d.cfg||{})}ensureSuper();live.innerText='🟢 Bihujwe neza';if(me)draw();if(cb)cb()}).catch(e=>{live.innerText='🔴 Offline ('+e.message+')';if(cb)cb()})}
+async function push(){ensureSuper();draw();if(!auth.currentUser||!me)return;
+try{var t=await tok();var r=await fetch(URL_DB+'/ikibina.json?auth='+encodeURIComponent(t),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts,cfg:cfg})});if(!r.ok){var e=new Error(r.status);e.status=r.status;throw e}live.innerText='🟢 Bihujwe neza'}
+catch(e){live.innerText=(e.status==401||e.status==403)?'🔴 Nta burenganzira ('+e.status+')':'🔴 Offline ('+e.message+')'}}
+async function pull(){if(!auth.currentUser||!me)return;
+try{var d=await fetchDb();applyData(d);if(me!=ADM&&!db[me])return logout('Wakuwe mu kibina. Baza Admin.');live.innerText='🟢 Bihujwe neza';draw()}
+catch(e){var c=e&&e.code||'';if(e.status==401||e.status==403||(c.indexOf('auth/')==0&&c!='auth/network-request-failed'))return logout('Uburenganzira bwarangiye. Ongera winjire.');live.innerText='🔴 Offline ('+e.message+')'}}
+auth.onAuthStateChanged(function(u){if(busy||me)return;if(u&&u.email&&u.email.slice(-DOM.length)==DOM){busy=true;enter(u.email.slice(0,-DOM.length),false).finally(function(){busy=false})}});
+document.addEventListener('contextmenu',function(e){if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if(e.key=='F12'||(e.ctrlKey&&e.shiftKey&&k&&'ijc'.indexOf(k)>-1)||((e.ctrlKey||e.metaKey)&&k=='u')||(e.metaKey&&e.altKey&&k&&'iju'.indexOf(k)>-1)){e.preventDefault();return false}});
 </script>
 </body>
 </html>
