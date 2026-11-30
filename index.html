@@ -5,8 +5,9 @@
 <title>Desi-ikibina</title>
 <style>
 body{font-family:sans-serif;background:#f0f2f5;padding:10px;color:#333;margin:0}
-.box{max-width:450px;margin:10px auto;background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.wlc{text-align:center;background:#e6f4f4;padding:16px 10px;border-radius:10px;margin-bottom:12px;border:1px solid #cce7e7}
+body::before{content:"";position:fixed;inset:0;background:url('https://i.postimg.cc/5trR4n1J/IMGbb.png') no-repeat center 140px/260px;opacity:0.25;pointer-events:none;z-index:0}
+.box{position:relative;z-index:1;max-width:450px;margin:10px auto;background:rgba(255,255,255,0.84);padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.wlc{text-align:center;background:rgba(230,244,244,0.75);padding:16px 10px;border-radius:10px;margin-bottom:12px;border:1px solid #cce7e7}
 .wlc div{font-size:48px;line-height:1.1;margin-bottom:5px}
 .wlc b{font-size:24px;color:#008080;display:block;letter-spacing:.5px}
 h1{color:#008080;text-align:center;font-size:20px;margin:0 0 8px}
@@ -30,7 +31,8 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 </head>
 <body>
 <div class="box" id="p1">
-  <div class="wlc">
+  <div class="wlc" style="background:#fff">
+    <img src="https://i.postimg.cc/5trR4n1J/IMGbb.png" alt="DESI-ikibina" style="max-width:200px;height:auto;display:block;margin:0 auto 8px">
     <div>💰💵</div>
     <b>WELCOME TO<br>DESI-IKIBINA</b>
   </div>
@@ -96,12 +98,12 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 <script>
 var URL_DB="https://des-ikibina-default-rtdb.firebaseio.com",ADM='0788527489',PIN_ADM='9999',PIN_MEM='3418',me='',adm=0,tm;
 var db={'0788527489':{n:'Admin Desi',p:0}},acts=[],loans=[],cmts=[];
-function cln(s){var p=s.replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
+function cln(s){var p=String(s||'').replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
 function tab(n){for(var i=1;i<=4;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight}
-function login(){var p=cln(ph.value),pin=pn.value.trim();if(p==ADM&&pin!=PIN_ADM)return err.innerText='PIN ya Admin si yo!';if(p!=ADM&&pin!=PIN_MEM)return err.innerText='PIN y\'Ikibina si yo!';err.innerText='Iri kugenzura...';pull(()=>{if(!db[p])return err.innerText='Nimero yawe ntiyanditse mu kibina!';me=p;adm=(p==ADM);who.innerText=db[p].n;admBox.style.display=adm?'block':'none';p1.style.display='none';p2.style.display='block';err.innerText='';push();clearInterval(tm);tm=setInterval(pull,3500)})}
-function draw(){var tot=0,lt=0,s='',m='',c=0;for(var k in db){c++;tot+=(+db[k].p||0);s+='<tr><td>'+db[k].n+'</td><td><b>'+(+db[k].p||0).toLocaleString()+' RWF</b></td></tr>';m+='<tr><td>'+db[k].n+'</td><td>'+k+'</td><td>'+(adm&&k!=ADM?'<button class="red" onclick="if(confirm(\'Kura?\')){delete db[\''+k+'\'];push()}">X</button>':'-')+'</td></tr>'}sumTbl.innerHTML=s;memTbl.innerHTML=m;mCnt.innerText=c;bal.innerText=tot.toLocaleString()+' RWF';var ac='';acts.slice(0,15).forEach(x=>{ac+='<tr><td>'+x.n+'</td><td>'+(+x.a).toLocaleString()+'</td></tr>'});actTbl.innerHTML=ac;var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);ln+='<tr><td><b>'+x.n+'</b><br><small>'+x.st+'</small></td><td><small>'+x.nid+'<br>'+x.dt+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button><button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';var ch='';cmts.slice(-25).forEach(x=>{ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+x.n+' • '+x.hr+'</small>'+x.t+'</div>'});clist.innerHTML=ch}
-function push(){draw();fetch(URL_DB+'/ikibina.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts})}).then(r=>{if(!r.ok)throw new Error(r.status);live.innerText='🟢 Bihujwe neza'}).catch(e=>live.innerText='🔴 Offline ('+e.message+')')}
-function pull(cb){fetch(URL_DB+'/ikibina.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[]}live.innerText='🟢 Bihujwe neza';if(me)draw();if(cb)cb()}).catch(e=>{live.innerText='🔴 Offline ('+e.message+')';if(cb)cb()})}
+function login(){var p=cln(ph.value),pin=pn.value.trim();if(p==ADM&&pin!=PIN_ADM)return err.innerText='PIN ya Admin si yo!';if(p!=ADM&&pin!=PIN_MEM)return err.innerText='PIN y\'Ikibina si yo!';me=p;adm=(p==ADM);who.innerText=db[p]?db[p].n:'Admin Desi';admBox.style.display=adm?'block':'none';p1.style.display='none';p2.style.display='block';err.innerText='';draw();pull();clearInterval(tm);tm=setInterval(pull,3500)}
+function draw(){var tot=0,lt=0,s='',m='',c=0;for(var k in db){c++;tot+=(+db[k].p||0);s+='<tr><td>'+db[k].n+'</td><td><b>'+(+db[k].p||0).toLocaleString()+' RWF</b></td></tr>';m+='<tr><td>'+db[k].n+'</td><td>'+k+'</td><td>'+(adm&&k!=ADM?'<button class="red" onclick="delete db[\''+k+'\'];push()">X</button>':'-')+'</td></tr>'}bal.innerText=tot.toLocaleString()+' RWF';sumTbl.innerHTML=s;memTbl.innerHTML=m;mCnt.innerText=c;var a='';acts.slice(0,20).forEach(x=>a+='<tr><td>'+x.n+'</td><td>+'+(+x.a||0).toLocaleString()+' RWF</td></tr>');actTbl.innerHTML=a;var l='';loans.forEach((x,i)=>{if(x.st!='Yishyuwe')lt+=(+x.a||0);l+='<tr><td>'+x.n+'<br><small>'+x.st+'</small></td><td>'+x.nid+'<br><small>'+x.dt+'</small></td><td>'+(+x.a||0).toLocaleString()+' RWF'+(adm?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button> <button class="sm red" onclick="loans.splice('+i+',1);push()">X</button>':'')+'</td></tr>'});ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';loanTbl.innerHTML=l;var ch='';cmts.slice(-40).forEach(x=>ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+x.n+' • '+x.hr+'</small>'+x.t+'</div>');clist.innerHTML=ch}
+function pull(cb){fetch(URL_DB+'/.json').then(r=>r.json()).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[]}live.innerText='🟢 Birahuza neza';draw();if(cb)cb()}).catch(()=>{live.innerText='🔴 Nta internet';draw();if(cb)cb()})}
+function push(){draw();fetch(URL_DB+'/.json',{method:'PUT',body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts})})}
 </script>
 </body>
 </html>
