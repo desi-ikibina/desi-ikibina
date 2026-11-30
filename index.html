@@ -11,7 +11,7 @@ body{font-family:sans-serif;background:#f0f2f5;padding:10px;color:#333;margin:0}
 .wlc b{font-size:24px;color:#008080;display:block;letter-spacing:.5px}
 h1{color:#008080;text-align:center;font-size:20px;margin:0 0 8px}
 h3{border-bottom:1px solid #eee;padding-bottom:3px;margin:10px 0 6px;color:#008080;font-size:14px}
-input,textarea,button{width:100%;padding:9px;margin:4px 0;border-radius:7px;border:1px solid #ccc;font-size:14px;box-sizing:border-box}
+input,textarea,button,select{width:100%;padding:9px;margin:4px 0;border-radius:7px;border:1px solid #ccc;font-size:14px;box-sizing:border-box}
 button{background:#008080;color:#fff;border:none;font-weight:bold;cursor:pointer}
 .ylw{background:#fc0;color:#000;display:block;text-align:center;text-decoration:none;padding:10px;border-radius:7px;font-weight:bold;margin:5px 0}
 .grn{background:#198754}.org{background:#fd7e14}.red{background:#dc3545;padding:3px 7px;font-size:11px;width:auto}
@@ -26,6 +26,10 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 .msg{max-width:80%;padding:6px 10px;border-radius:10px;font-size:13px;word-wrap:break-word}
 .me{align-self:flex-end;background:#d9fdd3}.oth{align-self:flex-start;background:#fff}
 .msg small{display:block;font-size:10px;color:#667781;font-weight:bold}
+.bank{margin-top:5px;padding-top:5px;border-top:1px dashed #9cc;font-size:13px;color:#333}
+.supbox{background:#fff8e1;padding:8px;border:1px dashed #b8860b;border-radius:7px;margin-bottom:8px}
+.lbl{display:flex;align-items:center;gap:6px;font-size:13px;margin:6px 0}
+.lbl input{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -42,12 +46,13 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
   <p id="err" style="color:red;text-align:center;font-size:13px;font-weight:bold"></p>
 </div>
 <div class="box" id="p2" style="display:none">
-  <button style="background:#6c757d;width:auto;float:right;padding:4px 8px;font-size:11px" onclick="me='';clearInterval(tm);p2.style.display='none';p1.style.display='block';ph.value=pn.value=''">Sohoka</button>
+  <button style="background:#6c757d;width:auto;float:right;padding:4px 8px;font-size:11px" onclick="me='';adm=false;sup=false;clearInterval(tm);p2.style.display='none';p1.style.display='block';ph.value=pn.value='';tab(1)">Sohoka</button>
   <h1>Desi-ikibina</h1>
   <div id="live" style="text-align:center;font-size:11px;color:#198754;font-weight:bold">🟡 Iri guhuza...</div>
-  <p style="margin:5px 0;font-size:14px">Murakaza neza, <b id="who" style="color:#008080"></b>!</p>
+  <p style="margin:5px 0;font-size:14px">Murakaza neza, <b id="who" style="color:#008080"></b>! <span id="roleTag" style="font-size:11px"></span></p>
   <div class="card">
-    <b>MoMo y'Ikibina: 0788 527 489</b><br>
+    <b id="momoLine">MoMo y'Ikibina: 0788 527 489</b>
+    <div class="bank" id="bankLine" style="display:none"></div>
     <span style="font-size:19px;color:#198754;font-weight:bold" id="bal">0 RWF</span><br>
     <small style="color:#fd7e14;font-weight:bold" id="ltot">Inguzanyo: 0 RWF</small>
   </div>
@@ -56,11 +61,13 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
     <button id="b2" onclick="tab(2)">💰 Inguzanyo</button>
     <button id="b3" onclick="tab(3)">💬 Chat</button>
     <button id="b4" onclick="tab(4)">👥 Abantu</button>
+    <button id="b5" onclick="tab(5)" style="display:none">👑 Nyiri</button>
   </div>
   <div id="t1">
     <h3>Ishyura na MoMo</h3>
-    <input id="amt" type="number" oninput="dial.href=this.value>0?'tel:*182*1*1*0788527489*'+Math.floor(this.value)+'%23':'#'" placeholder="Amafaranga (RWF)">
-    <a id="dial" href="#" class="ylw" onclick="var a=Math.floor(+amt.value);if(a<=0){alert('Andika amafaranga');return false}db[me].p+=a;acts.unshift({n:db[me].n,a:a});amt.value='';pok.style.display='block';setTimeout(()=>pok.style.display='none',4000);push()">📱 Ishyura na MoMo Ubu</a>
+    <div class="card" id="payBox"></div>
+    <input id="amt" type="number" oninput="updDial()" placeholder="Amafaranga (RWF)">
+    <a id="dial" href="#" class="ylw" onclick="var a=Math.floor(+amt.value);if(a<=0){alert('Andika amafaranga');return false}db[me].p+=a;acts.unshift({n:db[me].n,a:a});amt.value='';updDial();pok.style.display='block';setTimeout(()=>pok.style.display='none',4000);push()">📱 Ishyura na MoMo Ubu</a>
     <div id="pok" style="display:none;background:#d1e7dd;color:#0f5132;padding:7px;border-radius:7px;font-size:12px;font-weight:bold;text-align:center">✅ Shyiramo PIN ya MoMo wemeze.</div>
     <h3>Uko Bishyura</h3><table><thead><tr><th>Izina</th><th>Umusanzu</th></tr></thead><tbody id="sumTbl"></tbody></table>
     <h3>Imisanzu iheruka</h3><table><thead><tr><th>Izina</th><th>RWF</th></tr></thead><tbody id="actTbl"></tbody></table>
@@ -85,23 +92,85 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
     <div id="admBox" style="display:none;background:#f8f9fa;padding:8px;border:1px dashed #333;border-radius:7px;margin-bottom:7px">
       <b>🔐 Admin: Andika Abanyamuryango</b>
       <input id="nn" placeholder="Amazina"><input id="np" type="tel" placeholder="Nimero ya telefone">
-      <button class="grn" onclick="var p=cln(np.value);if(!nn.value.trim()||p.length<10)return alert('Uzuza neza');db[p]={n:nn.value.trim(),p:db[p]?db[p].p:0};nn.value=np.value='';push()">+ Andika</button>
-      <textarea id="bl" rows="2" placeholder="Benshi: Izina, Nimero"></textarea>
-      <button style="background:#343a40" onclick="bl.value.split('\n').forEach(l=>{var a=l.split(',');if(a.length>=2){var p=cln(a);if(a.trim()&&p.length>=10)db[p]={n:a.trim(),p:db[p]?db[p].p:0}}});bl.value='';push()">+ Emeza List</button>
+      <button class="grn" onclick="addMem()">+ Andika</button>
+      <textarea id="bl" rows="2" placeholder="Benshi: Izina, Nimero (umwe kuri buri murongo)"></textarea>
+      <button style="background:#343a40" onclick="addBulk()">+ Emeza List</button>
     </div>
     <h3>Abanyamuryango (<span id="mCnt">0</span>)</h3>
     <table><thead><tr><th>Amazina</th><th>Nimero</th><th>Vamo</th></tr></thead><tbody id="memTbl"></tbody></table>
   </div>
+  <div id="t5" style="display:none">
+    <div class="supbox">
+      <b>👑 Nyiri Urubuga: Abayobozi (Admins)</b>
+      <select id="selAdm"></select>
+      <button class="grn" onclick="if(selAdm.value)setAdmin(selAdm.value,true)">+ Mushyireho Admin</button>
+      <h3 style="color:#b8860b">Abayobozi bariho</h3>
+      <table><thead><tr><th>Izina</th><th>Nimero</th><th>Vamo</th></tr></thead><tbody id="admTbl"></tbody></table>
+    </div>
+    <div class="supbox">
+      <b>⚙️ Amakuru yo Kwishyura</b>
+      <h3>MoMo</h3>
+      <input id="sMomo" type="tel" placeholder="Nimero ya MoMo">
+      <input id="sMomoN" placeholder="Izina rya MoMo (Account Name)">
+      <h3>Banki (si ngombwa)</h3>
+      <label class="lbl"><input type="checkbox" id="sbo" onchange="sbf.style.display=this.checked?'block':'none'"> Erekana Konti ya Banki</label>
+      <div id="sbf" style="display:none">
+        <input id="sbn" placeholder="Izina rya Banki (urugero: BK)">
+        <input id="sba" placeholder="Nimero ya Konti">
+        <input id="sban" placeholder="Izina rya Konti (Account Name)">
+      </div>
+      <button class="grn" onclick="saveCfg()">💾 Bika Impinduka</button>
+      <div id="cfgOk" style="display:none;background:#d1e7dd;color:#0f5132;padding:7px;border-radius:7px;font-size:12px;font-weight:bold;text-align:center;margin-top:4px">✅ Byabitswe. Abanyamuryango bose barabibona.</div>
+    </div>
+  </div>
 </div>
 <script>
-var URL_DB="https://des-ikibina-default-rtdb.firebaseio.com",ADM='0788527489',PIN_ADM='9999',PIN_MEM='3418',me='',adm=0,tm;
-var db={'0788527489':{n:'Admin Desi',p:0}},acts=[],loans=[],cmts=[];
-function cln(s){var p=s.replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
-function tab(n){for(var i=1;i<=4;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight}
-function login(){var p=cln(ph.value),pin=pn.value.trim();if(p==ADM&&pin!=PIN_ADM)return err.innerText='PIN ya Admin si yo!';if(p!=ADM&&pin!=PIN_MEM)return err.innerText='PIN y\'Ikibina si yo!';err.innerText='Iri kugenzura...';pull(()=>{if(!db[p])return err.innerText='Nimero yawe ntiyanditse mu kibina!';me=p;adm=(p==ADM);who.innerText=db[p].n;admBox.style.display=adm?'block':'none';p1.style.display='none';p2.style.display='block';err.innerText='';push();clearInterval(tm);tm=setInterval(pull,3500)})}
-function draw(){var tot=0,lt=0,s='',m='',c=0;for(var k in db){c++;tot+=(+db[k].p||0);s+='<tr><td>'+db[k].n+'</td><td><b>'+(+db[k].p||0).toLocaleString()+' RWF</b></td></tr>';m+='<tr><td>'+db[k].n+'</td><td>'+k+'</td><td>'+(adm&&k!=ADM?'<button class="red" onclick="if(confirm(\'Kura?\')){delete db[\''+k+'\'];push()}">X</button>':'-')+'</td></tr>'}sumTbl.innerHTML=s;memTbl.innerHTML=m;mCnt.innerText=c;bal.innerText=tot.toLocaleString()+' RWF';var ac='';acts.slice(0,15).forEach(x=>{ac+='<tr><td>'+x.n+'</td><td>'+(+x.a).toLocaleString()+'</td></tr>'});actTbl.innerHTML=ac;var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);ln+='<tr><td><b>'+x.n+'</b><br><small>'+x.st+'</small></td><td><small>'+x.nid+'<br>'+x.dt+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button><button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';var ch='';cmts.slice(-25).forEach(x=>{ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+x.n+' • '+x.hr+'</small>'+x.t+'</div>'});clist.innerHTML=ch}
-function push(){draw();fetch(URL_DB+'/ikibina.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts})}).then(r=>{if(!r.ok)throw new Error(r.status);live.innerText='🟢 Bihujwe neza'}).catch(e=>live.innerText='🔴 Offline ('+e.message+')')}
-function pull(cb){fetch(URL_DB+'/ikibina.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[]}live.innerText='🟢 Bihujwe neza';if(me)draw();if(cb)cb()}).catch(e=>{live.innerText='🔴 Offline ('+e.message+')';if(cb)cb()})}
+var URL_DB="https://des-ikibina-default-rtdb.firebaseio.com",ADM='0788527489',PIN_ADM='9999',PIN_MEM='3418',me='',adm=false,sup=false,tm;
+var DEF_CFG={momo:ADM,momoName:'',bankOn:false,bankName:'',bankAcc:'',bankAccName:''};
+var db={'0788527489':{n:'Admin Desi',p:0,isAdmin:true}},acts=[],loans=[],cmts=[],cfg=Object.assign({},DEF_CFG);
+function cln(s){var p=String(s||'').replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmt(n){return /^\d{10}$/.test(n)?n.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3'):n}
+function momo(){return cln(cfg.momo)||ADM}
+function isAdm(k){return k==ADM||!!(db[k]&&db[k].isAdmin===true)}
+function ensureSuper(){if(!db[ADM])db[ADM]={n:'Admin Desi',p:0};db[ADM].isAdmin=true}
+function updDial(){dial.href=(+amt.value>0)?'tel:*182*1*1*'+momo()+'*'+Math.floor(amt.value)+'%23':'#'}
+function tab(n){if(n==5&&me!=ADM)n=1;for(var i=1;i<=5;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight;if(n==5)fillSettings()}
+function fillSettings(){sMomo.value=cfg.momo||ADM;sMomoN.value=cfg.momoName||'';sbo.checked=!!cfg.bankOn;sbf.style.display=cfg.bankOn?'block':'none';sbn.value=cfg.bankName||'';sba.value=cfg.bankAcc||'';sban.value=cfg.bankAccName||''}
+function saveCfg(){if(me!=ADM)return;var m=cln(sMomo.value)||ADM;if(m.length<10)return alert('Nimero ya MoMo ntiyuzuye');if(sbo.checked&&(!sbn.value.trim()||!sba.value.trim()))return alert('Uzuza Izina rya Banki na Nimero ya Konti');cfg={momo:m,momoName:sMomoN.value.trim(),bankOn:sbo.checked,bankName:sbn.value.trim(),bankAcc:sba.value.trim(),bankAccName:sban.value.trim()};fillSettings();cfgOk.style.display='block';setTimeout(()=>cfgOk.style.display='none',4000);push()}
+function setAdmin(k,v){if(me!=ADM||k==ADM||!db[k])return;if(v)db[k].isAdmin=true;else delete db[k].isAdmin;push()}
+function delMem(k){if(!adm||k==ADM||!db[k])return;if(db[k].isAdmin&&me!=ADM)return alert('Nyiri urubuga ni we wenyine ushobora gukura Admin.');if(confirm('Kura?')){delete db[k];push()}}
+function addMem(){var p=cln(np.value);if(!nn.value.trim()||p.length<10)return alert('Uzuza neza');if(p==ADM)return alert('Iyi nimero ni iya Nyiri urubuga.');var o=db[p];db[p]={n:nn.value.trim(),p:o?o.p:0};if(o&&o.isAdmin)db[p].isAdmin=true;nn.value=np.value='';push()}
+function addBulk(){bl.value.split('\n').forEach(l=>{var a=l.split(',');if(a.length>=2){var p=cln(a[1]),n=a[0].trim();if(n&&p.length>=10&&p!=ADM){var o=db[p];db[p]={n:n,p:o?o.p:0};if(o&&o.isAdmin)db[p].isAdmin=true}}});bl.value='';push()}
+function login(){var p=cln(ph.value),pin=pn.value.trim();if(p==ADM&&pin!=PIN_ADM)return err.innerText='PIN ya Admin si yo!';if(pin!=PIN_MEM&&pin!=PIN_ADM)return err.innerText='PIN y\'Ikibina si yo!';err.innerText='Iri kugenzura...';pull(()=>{if(!db[p])return err.innerText='Nimero yawe ntiyanditse mu kibina!';if(pin==PIN_ADM&&!isAdm(p))return err.innerText='PIN ya Admin si yo!';me=p;adm=isAdm(p);sup=(p==ADM);who.innerText=db[p].n;p1.style.display='none';p2.style.display='block';err.innerText='';fillSettings();tab(1);push();clearInterval(tm);tm=setInterval(pull,3500)})}
+function draw(){
+adm=isAdm(me);sup=(me==ADM);
+admBox.style.display=adm?'block':'none';b5.style.display=sup?'block':'none';
+if(!sup&&t5.style.display=='block')tab(1);
+roleTag.innerText=sup?'👑 Nyiri urubuga':(adm?'🛡️ Admin':'');
+var tot=0,lt=0,s='',m='',c=0,ao='',al='';
+var sv=selAdm.value;
+for(var k in db){c++;var d=db[k];tot+=(+d.p||0);
+s+='<tr><td>'+esc(d.n)+'</td><td><b>'+(+d.p||0).toLocaleString()+' RWF</b></td></tr>';
+var tag=k==ADM?' 👑':(d.isAdmin?' 🛡️':'');
+m+='<tr><td>'+esc(d.n)+tag+'</td><td>'+esc(k)+'</td><td>'+(adm&&k!=ADM&&(sup||!d.isAdmin)?'<button class="red" onclick="delMem(\''+k+'\')">X</button>':'-')+'</td></tr>';
+if(k!=ADM&&!d.isAdmin)ao+='<option value="'+esc(k)+'">'+esc(d.n)+' ('+esc(k)+')</option>';
+if(k==ADM||d.isAdmin)al+='<tr><td>'+esc(d.n)+(k==ADM?' 👑':' 🛡️')+'</td><td>'+esc(k)+'</td><td>'+(k==ADM?'<small>Nyiri</small>':'<button class="red" onclick="if(confirm(\'Kuraho uburenganzira bwa Admin?\'))setAdmin(\''+k+'\',false)">Kuraho</button>')+'</td></tr>'}
+sumTbl.innerHTML=s;memTbl.innerHTML=m;mCnt.innerText=c;bal.innerText=tot.toLocaleString()+' RWF';
+selAdm.innerHTML=ao||'<option value="">Nta munyamuryango wo kuzamura</option>';if(sv&&db[sv]&&!db[sv].isAdmin)selAdm.value=sv;
+admTbl.innerHTML=al;
+var mn=momo(),nm=cfg.momoName?' • '+esc(cfg.momoName):'';
+momoLine.innerHTML='MoMo y\'Ikibina: '+fmt(mn)+nm;
+var bk=(cfg.bankOn&&cfg.bankAcc)?'🏦 <b>Banki:</b> '+esc(cfg.bankName)+'<br>Konti: <b>'+esc(cfg.bankAcc)+'</b>'+(cfg.bankAccName?'<br>Izina: '+esc(cfg.bankAccName):''):'';
+bankLine.innerHTML=bk;bankLine.style.display=bk?'block':'none';
+payBox.innerHTML='📱 <b>MoMo:</b> '+fmt(mn)+nm+(bk?'<div class="bank">'+bk+'</div>':'');
+updDial();
+var ac='';acts.slice(0,15).forEach(x=>{ac+='<tr><td>'+esc(x.n)+'</td><td>'+(+x.a).toLocaleString()+'</td></tr>'});actTbl.innerHTML=ac;
+var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);ln+='<tr><td><b>'+esc(x.n)+'</b><br><small>'+esc(x.st)+'</small></td><td><small>'+esc(x.nid)+'<br>'+esc(x.dt)+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button><button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});
+loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';
+var ch='';cmts.slice(-25).forEach(x=>{ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+esc(x.n)+' • '+esc(x.hr)+'</small>'+esc(x.t)+'</div>'});clist.innerHTML=ch}
+function push(){ensureSuper();draw();fetch(URL_DB+'/ikibina.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({db:db,acts:acts,loans:loans,cmts:cmts,cfg:cfg})}).then(r=>{if(!r.ok)throw new Error(r.status);live.innerText='🟢 Bihujwe neza'}).catch(e=>live.innerText='🔴 Offline ('+e.message+')')}
+function pull(cb){fetch(URL_DB+'/ikibina.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{if(d){if(d.db)db=d.db;acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[];cfg=Object.assign({},DEF_CFG,d.cfg||{})}ensureSuper();live.innerText='🟢 Bihujwe neza';if(me)draw();if(cb)cb()}).catch(e=>{live.innerText='🔴 Offline ('+e.message+')';if(cb)cb()})}
 </script>
 </body>
 </html>
