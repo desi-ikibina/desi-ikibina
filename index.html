@@ -1,46 +1,94 @@
 <!DOCTYPE html>
 <html lang="rw">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#008080">
 <title>Desi-ikibina</title>
 <style>
-body{font-family:sans-serif;background:#f0f2f5;padding:10px;color:#333;margin:0}
-.box{max-width:450px;margin:10px auto;background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.wlc{text-align:center;background:#e6f4f4;padding:16px 10px;border-radius:10px;margin-bottom:12px;border:1px solid #cce7e7}
+:root{--teal:#008080;--teal-d:#006b6b;--teal-l:#e6f4f4;--gold:#ffc107;--gold-l:#fff6d6;--ink:#1f2933;--mut:#6b7785;--line:#e6ebef;--bg:#f2f6f7;--ok:#198754;--bad:#dc3545;--sh1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);--sh2:0 4px 12px rgba(16,24,40,.06),0 14px 34px rgba(16,24,40,.10)}
+*{-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:linear-gradient(180deg,#d9eeee 0,#f2f6f7 260px) no-repeat,#f2f6f7;padding:12px;color:var(--ink);margin:0;line-height:1.4;-webkit-font-smoothing:antialiased}
+.box{max-width:460px;margin:10px auto;background:#fff;padding:18px;border-radius:20px;box-shadow:var(--sh2);border:1px solid rgba(0,128,128,.08);animation:paneIn .3s ease both}
+.wlc{text-align:center;background:linear-gradient(160deg,#eaf7f6,#f8fffe);padding:18px 12px;border-radius:16px;margin-bottom:14px;border:1px solid #cfe8e6}
 .wlc svg{width:180px;max-width:100%;height:auto;display:block;margin:6px auto 0}
-.wlc b{font-size:24px;color:#008080;display:block;letter-spacing:.5px}
-h1{color:#008080;text-align:center;font-size:20px;margin:0 0 8px}
-h3{border-bottom:1px solid #eee;padding-bottom:3px;margin:10px 0 6px;color:#008080;font-size:14px}
-input,textarea,button,select{width:100%;padding:9px;margin:4px 0;border-radius:7px;border:1px solid #ccc;font-size:14px;box-sizing:border-box}
-button{background:#008080;color:#fff;border:none;font-weight:bold;cursor:pointer}
-.ylw{background:#fc0;color:#000;display:block;text-align:center;text-decoration:none;padding:10px;border-radius:7px;font-weight:bold;margin:5px 0}
-.grn{background:#198754}.org{background:#fd7e14}.red{background:#dc3545;padding:3px 7px;font-size:11px;width:auto}
-.sm{padding:3px 6px;font-size:11px;width:auto;margin-top:3px}
-.card{background:#e6f4f4;padding:10px;border-radius:8px;margin-bottom:8px}
-.nav{display:flex;gap:3px;background:#e9ecef;padding:3px;border-radius:7px;margin-bottom:8px}
-.nav button{flex:1;padding:7px 2px;background:transparent;color:#333;font-size:11px;margin:0}
-.nav button.act{background:#008080;color:#fff}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background:#008080;color:#fff}
-.chatbox{height:220px;overflow-y:auto;background:#efeae2;padding:8px;border-radius:8px;display:flex;flex-direction:column;gap:5px;margin-bottom:6px}
-.msg{max-width:80%;padding:6px 10px;border-radius:10px;font-size:13px;word-wrap:break-word}
-.me{align-self:flex-end;background:#d9fdd3}.oth{align-self:flex-start;background:#fff}
-.msg small{display:block;font-size:10px;color:#667781;font-weight:bold}
-.bank{margin-top:5px;padding-top:5px;border-top:1px dashed #9cc;font-size:13px;color:#333}
-.supbox{background:#fff8e1;padding:8px;border:1px dashed #b8860b;border-radius:7px;margin-bottom:8px}
+.wlc b{font-size:24px;color:var(--teal);display:block;letter-spacing:.5px}
+h1{color:var(--teal);text-align:center;font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px}
+h3{display:flex;align-items:center;gap:8px;border:0;padding:0;margin:16px 0 8px;color:var(--teal-d);font-size:13px;font-weight:700;letter-spacing:.02em}
+h3::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--gold);flex:none}
+input,textarea,button,select{width:100%;padding:11px 12px;margin:5px 0;border-radius:12px;border:1px solid #d5dde3;font-size:14px;box-sizing:border-box;font-family:inherit;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .1s,filter .15s,background .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,128,128,.15)}
+button{background:linear-gradient(180deg,#0a9696,var(--teal));color:#fff;border:none;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,80,80,.3)}
+button:hover{filter:brightness(1.07)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.6;cursor:not-allowed}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(255,193,7,.65);outline-offset:2px}
+.ylw{background:linear-gradient(180deg,#ffd54f,var(--gold));color:#1f2933;display:block;text-align:center;text-decoration:none;padding:13px;border-radius:14px;font-weight:800;margin:8px 0;box-shadow:0 4px 12px rgba(255,193,7,.45);transition:transform .1s,filter .15s}
+.ylw:hover{filter:brightness(1.04)}
+.ylw:active{transform:scale(.98)}
+.grn{background:linear-gradient(180deg,#22a06b,var(--ok))}
+.org{background:linear-gradient(180deg,#ff9640,#fd7e14)}
+.red{background:var(--bad);padding:4px 9px;font-size:11px;width:auto;border-radius:8px;box-shadow:none}
+.sm{padding:4px 9px;font-size:11px;width:auto;margin-top:3px;border-radius:8px}
+.ghost{background:#eef2f4;color:#4b5b66;width:auto;float:right;padding:6px 12px;font-size:12px;box-shadow:none;margin:0}
+.card{background:var(--teal-l);padding:12px 14px;border-radius:14px;margin-bottom:10px;border:1px solid #cfe8e6}
+.hero{background:linear-gradient(135deg,#006b6b,#008080 60%,#13a39a);color:#fff;border:0;box-shadow:0 8px 20px rgba(0,128,128,.28);padding:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,193,7,.20);pointer-events:none}
+.hero .hl{font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
+.hero .bal{font-size:28px;font-weight:800;color:var(--gold);letter-spacing:-.01em;margin:2px 0 0}
+.hero .ltot{color:#ffe9a8;font-weight:600;font-size:12px}
+.hero .hrow{margin-top:10px;font-size:13px}
+.hero .bank{border-top:1px dashed rgba(255,255,255,.4);color:#fff}
+.nav{display:flex;gap:4px;background:#e8eff1;padding:4px;border-radius:14px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:1 0 auto;width:auto;padding:9px 10px;background:transparent;color:#4b5b66;font-size:12px;margin:0;border-radius:10px;box-shadow:none;white-space:nowrap}
+.nav button:hover:not(.act){background:rgba(0,128,128,.08);filter:none}
+.nav button.act{background:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,128,128,.35)}
+#p1 .nav button{white-space:normal;line-height:1.2}
+#p2 .nav{flex-wrap:wrap;overflow:visible}
+.pane{animation:paneIn .28s ease both}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:var(--teal);color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:#fafcfc}
+tbody tr:hover td{background:#f1f9f9}
+.r2 th:nth-child(2),.r2 td:nth-child(2){text-align:right}
+.r3 th:nth-child(3),.r3 td:nth-child(3){text-align:right}
+.chatbox{height:240px;overflow-y:auto;background:#eef4f4;padding:10px;border-radius:14px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px;border:1px solid var(--line)}
+.msg{max-width:82%;padding:7px 11px;border-radius:14px;font-size:13px;word-wrap:break-word;box-shadow:0 1px 1px rgba(16,24,40,.06)}
+.me{align-self:flex-end;background:#d4f3ee;border-bottom-right-radius:4px}
+.oth{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.msg small{display:block;font-size:10px;color:var(--mut);font-weight:700;margin-bottom:1px}
+.bank{margin-top:6px;padding-top:6px;border-top:1px dashed #9cc;font-size:13px;color:var(--ink)}
+.supbox{background:#fffbea;padding:12px;border:1px solid #ffe08a;border-radius:14px;margin-bottom:10px}
+.admbox{background:#f6f9fa;padding:12px;border:1px dashed #b7c4cc;border-radius:14px;margin-bottom:10px}
 .lbl{display:flex;align-items:center;gap:6px;font-size:13px;margin:6px 0}
 .lbl input{width:auto;margin:0}
-.badge{display:inline-block;background:#fc0;color:#000;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:bold;white-space:nowrap}
-.macts{display:flex;gap:10px;margin-top:2px}
-.macts button{background:none;border:none;padding:0;margin:0;width:auto;font-size:12px;font-weight:normal;color:#667781;cursor:pointer}
-.quote{border-left:3px solid #008080;background:rgba(0,0,0,.06);padding:3px 6px;border-radius:4px;margin-bottom:3px;font-size:12px;color:#444}
-.quote b{color:#008080;font-size:11px}
-#rbar{display:none;align-items:center;gap:6px;background:#e6f4f4;border-left:3px solid #008080;border-radius:6px;padding:4px 6px;margin-bottom:5px;font-size:12px}
+.badge,.okt,.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.badge,.pill.pend{background:var(--gold-l);color:#8a6100;border:1px solid #ffe08a}
+.okt,.pill.ok{background:#e3f6ec;color:#146c43;border:1px solid #bfe8d1}
+.pill.no{background:#fde8ea;color:#b02a37;border:1px solid #f5c2c7}
+.tag{display:inline-block;background:var(--teal-l);color:var(--teal-d);padding:1px 8px;border-radius:999px;font-size:10px;font-weight:700;margin-top:3px;border:1px solid #cfe8e6}
+.nid{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em}
+.eye{background:none;color:inherit;border:1px solid var(--line);padding:0 6px;margin:0 0 0 4px;width:auto;font-size:12px;border-radius:8px;box-shadow:none;line-height:1.7}
+.eye.on{background:var(--gold-l);border-color:#ffe08a}
+.macts{display:flex;gap:12px;margin-top:3px}
+.macts button{background:none;border:none;padding:0;margin:0;width:auto;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer;box-shadow:none}
+.macts button:hover{color:var(--teal);filter:none}
+.quote{border-left:3px solid var(--teal);background:rgba(0,128,128,.07);padding:4px 8px;border-radius:6px;margin-bottom:4px;font-size:12px;color:#445}
+.quote b{color:var(--teal);font-size:11px}
+#rbar{display:none;align-items:center;gap:6px;background:var(--teal-l);border-left:3px solid var(--teal);border-radius:10px;padding:6px 8px;margin-bottom:6px;font-size:12px}
 #rbar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rbar button{width:auto;margin:0;padding:2px 8px;background:#6c757d;font-size:12px}
-.okt{color:#198754;font-weight:bold;font-size:11px;white-space:nowrap}
+#rbar button{width:auto;margin:0;padding:3px 10px;background:#6c757d;font-size:12px;box-shadow:none}
+.note-ok{display:none;background:#e3f6ec;color:#0f5132;padding:8px;border-radius:10px;font-size:12px;font-weight:700;text-align:center;margin-top:6px}
+details.man{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 12px 8px;margin:12px 0;box-shadow:var(--sh1)}
+details.man summary{cursor:pointer;font-weight:700;color:var(--teal-d);padding:10px 0;list-style:none;font-size:13px}
+details.man summary::-webkit-details-marker{display:none}
+details.man[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
 #p2{position:relative;isolation:isolate;overflow:hidden}
 .wm{position:absolute;top:50%;left:50%;width:300px;max-width:80%;height:auto;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:-1}
+@media(max-width:380px){body{padding:8px}.box{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -97,16 +145,17 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
 </div>
 <div class="box" id="p2" style="display:none">
   <svg class="wm" viewBox="0 0 200 200" aria-hidden="true"><use href="#emblem" width="200" height="200"/></svg>
-  <button style="background:#6c757d;width:auto;float:right;padding:4px 8px;font-size:11px" onclick="logout()">Sohoka</button>
+  <button class="ghost" onclick="logout()">Sohoka</button>
   <h1 id="gTitle">Desi-ikibina</h1>
   <div style="text-align:center;font-size:11px;color:#667781;margin-bottom:4px">Kode: <b id="gCode"></b></div>
   <div id="live" style="text-align:center;font-size:11px;color:#198754;font-weight:bold">🟡 Iri guhuza...</div>
   <p style="margin:5px 0;font-size:14px">Murakaza neza, <b id="who" style="color:#008080"></b>! <span id="roleTag" style="font-size:11px"></span></p>
-  <div class="card">
-    <b id="momoLine">MoMo y'Ikibina: 0788 527 489</b>
+  <div class="card hero">
+    <div class="hl">Amafaranga y'Ikibina</div>
+    <div class="bal" id="bal">0 RWF</div>
+    <small class="ltot" id="ltot">Inguzanyo: 0 RWF</small>
+    <div class="hrow"><b id="momoLine">MoMo y'Ikibina: 0788 527 489</b></div>
     <div class="bank" id="bankLine" style="display:none"></div>
-    <span style="font-size:19px;color:#198754;font-weight:bold" id="bal">0 RWF</span><br>
-    <small style="color:#fd7e14;font-weight:bold" id="ltot">Inguzanyo: 0 RWF</small>
   </div>
   <div class="nav">
     <button class="act" id="b1" onclick="tab(1)">🏠 Imisanzu</button>
@@ -116,24 +165,31 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
     <button id="b5" onclick="tab(5)" style="display:none">👑 Nyiri</button>
     <button id="b6" onclick="tab(6)" style="display:none">🏢 Ibibina</button>
   </div>
-  <div id="t1">
+  <div class="pane" id="t1">
     <h3>Ishyura na MoMo</h3>
     <div class="card" id="payBox"></div>
     <input id="amt" type="number" oninput="updDial()" placeholder="Amafaranga (RWF)">
     <a id="dial" href="#" class="ylw" onclick="var a=Math.floor(+amt.value);if(a<=0){alert('Andika amafaranga');return false}acts.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ph:me,n:db[me].n,a:a,st:'Itegereje',dt:new Date().toLocaleDateString()});setTimeout(function(){amt.value='';updDial()},600);pok.style.display='block';setTimeout(()=>pok.style.display='none',8000);push()">📱 Ishyura na MoMo Ubu</a>
-    <div id="pok" style="display:none;background:#d1e7dd;color:#0f5132;padding:7px;border-radius:7px;font-size:12px;font-weight:bold;text-align:center">✅ Shyiramo PIN ya MoMo wemeze. Umusanzu wawe uragaragara numara kwemezwa na Admin.</div>
-    <h3>Uko Bishyura</h3><table><thead><tr><th>Izina</th><th>Umusanzu</th></tr></thead><tbody id="sumTbl"></tbody></table>
-    <h3>Imisanzu iheruka</h3><table><thead><tr><th>Izina</th><th>RWF</th><th>Uko bimeze</th></tr></thead><tbody id="actTbl"></tbody></table>
+    <div id="pok" class="note-ok">✅ Shyiramo PIN ya MoMo wemeze. Umusanzu wawe uragaragara numara kwemezwa na Admin.</div>
+    <details class="man" id="manBox" style="display:none">
+      <summary>➕ Andika Umusanzu w'Uwishyuye (Button Phone)</summary>
+      <select id="mSel"></select>
+      <input id="mAmt" type="number" inputmode="numeric" placeholder="Amafaranga (RWF)">
+      <button type="button" class="grn" onclick="manualPay()">Emeza Umusanzu</button>
+      <div id="mOk" class="note-ok">✅ Umusanzu wanditswe.</div>
+    </details>
+    <h3>Uko Bishyura</h3><table class="r2"><thead><tr><th>Izina</th><th>Umusanzu</th></tr></thead><tbody id="sumTbl"></tbody></table>
+    <h3>Imisanzu iheruka</h3><table class="r2"><thead><tr><th>Izina</th><th>RWF</th><th>Uko bimeze</th></tr></thead><tbody id="actTbl"></tbody></table>
   </div>
-  <div id="t2" style="display:none">
+  <div class="pane" id="t2" style="display:none">
     <h3 style="color:#fd7e14">Saba Inguzanyo</h3>
     <input id="lid" maxlength="16" placeholder="Indangamuntu (Imibare 16)">
     <input id="lamt" type="number" placeholder="Amafaranga">
     <input id="ldate" type="date">
-    <button class="org" onclick="if(lid.value.trim().length!=16)return alert('ID ni imibare 16');if(+lamt.value<=0||!ldate.value)return alert('Uzuza byose');loans.unshift({n:db[me].n,nid:lid.value.trim(),a:+lamt.value,dt:ldate.value,st:'Itegereje'});lid.value=lamt.value=ldate.value='';push()">Saba Inguzanyo</button>
-    <h3 style="color:#fd7e14">Abagujije</h3><table><thead><tr><th style="background:#fd7e14">Izina</th><th style="background:#fd7e14">ID & Itariki</th><th style="background:#fd7e14">RWF</th></tr></thead><tbody id="loanTbl"></tbody></table>
+    <button class="org" onclick="if(lid.value.trim().length!=16)return alert('ID ni imibare 16');if(+lamt.value<=0||!ldate.value)return alert('Uzuza byose');loans.unshift({id:newId(),n:db[me].n,nid:lid.value.trim(),a:+lamt.value,dt:ldate.value,st:'Itegereje'});lid.value=lamt.value=ldate.value='';push()">Saba Inguzanyo</button>
+    <h3 style="color:#fd7e14">Abagujije</h3><table class="r3"><thead><tr><th style="background:#fd7e14">Izina</th><th style="background:#fd7e14">ID & Itariki</th><th style="background:#fd7e14">RWF</th></tr></thead><tbody id="loanTbl"></tbody></table>
   </div>
-  <div id="t3" style="display:none">
+  <div class="pane" id="t3" style="display:none">
     <h3>Chat y'Abanyamuryango</h3>
     <div class="chatbox" id="clist"></div>
     <div id="rbar"><span id="rtxt"></span><button type="button" onclick="cancelRep()">X</button></div>
@@ -142,8 +198,8 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
       <button type="submit" style="width:auto;margin:0;padding:0 14px">➤</button>
     </form>
   </div>
-  <div id="t4" style="display:none">
-    <div id="admBox" style="display:none;background:#f8f9fa;padding:8px;border:1px dashed #333;border-radius:7px;margin-bottom:7px">
+  <div class="pane" id="t4" style="display:none">
+    <div id="admBox" class="admbox" style="display:none">
       <b>🔐 Admin: Andika Abanyamuryango</b>
       <input id="nn" placeholder="Amazina"><input id="np" type="tel" placeholder="Nimero ya telefone">
       <button class="grn" onclick="addMem()">+ Andika</button>
@@ -153,7 +209,7 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
     <h3>Abanyamuryango (<span id="mCnt">0</span>)</h3>
     <table><thead><tr><th>Amazina</th><th>Nimero</th><th>Vamo</th></tr></thead><tbody id="memTbl"></tbody></table>
   </div>
-  <div id="t5" style="display:none">
+  <div class="pane" id="t5" style="display:none">
     <div class="supbox">
       <b>👑 Nyiri Urubuga: Abayobozi (Admins)</b>
       <select id="selAdm"></select>
@@ -174,10 +230,10 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
         <input id="sban" placeholder="Izina rya Konti (Account Name)">
       </div>
       <button class="grn" onclick="saveCfg()">💾 Bika Impinduka</button>
-      <div id="cfgOk" style="display:none;background:#d1e7dd;color:#0f5132;padding:7px;border-radius:7px;font-size:12px;font-weight:bold;text-align:center;margin-top:4px">✅ Byabitswe. Abanyamuryango bose barabibona.</div>
+      <div id="cfgOk" class="note-ok">✅ Byabitswe. Abanyamuryango bose barabibona.</div>
     </div>
   </div>
-  <div id="t6" style="display:none">
+  <div class="pane" id="t6" style="display:none">
     <div class="supbox">
       <b>🏢 Gucunga Ibibina (Platform Owner)</b>
       <h3>Fungura Ikibina gishya</h3>
@@ -192,6 +248,11 @@ th,td{padding:5px 4px;border-bottom:1px solid #ddd;text-align:left}th{background
     <div class="supbox">
       <b>Ibibina byose (<span id="gCnt">0</span>)</b> <button class="sm" style="float:right" onclick="loadGroups()">↻</button>
       <table><thead><tr><th>Kode</th><th>Izina</th><th>Admin</th><th></th></tr></thead><tbody id="gTbl"></tbody></table>
+    </div>
+    <div class="supbox">
+      <b>🗑️ Ibibina byasibwe (Recycle Bin) (<span id="gBinCnt">0</span>)</b>
+      <p style="font-size:12px;color:#6b7785;margin:4px 0">Amakuru y'ibi bibina aracyahari. Kubigarura bizagarura abanyamuryango n'amafaranga byose.</p>
+      <table><thead><tr><th>Kode</th><th>Izina</th><th>Yasibwe</th><th></th></tr></thead><tbody id="gBin"></tbody></table>
     </div>
   </div>
 </div>
@@ -211,7 +272,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 var auth=firebase.auth();
 auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(function(){});
-var URL_DB=firebaseConfig.databaseURL,ADM='0788527489',DOM='@desi-ikibina.rw',MSG_NOREG='Nimero yawe ntiyanditse mu kibina. Banza ubwire Admin akwandike.',MSG_NOGRP="Code y'Ikibina ntibaho. Genzura code wahawe na Admin.",me='',adm=false,sup=false,tm,mode='in',busy=false,switching=false,grp='',gName='',gAdm='',GROUPS={};
+var URL_DB=firebaseConfig.databaseURL,ADM='0788527489',DOM='@desi-ikibina.rw',MSG_NOREG='Nimero yawe ntiyanditse mu kibina. Banza ubwire Admin akwandike.',MSG_NOGRP="Code y'Ikibina ntibaho. Genzura code wahawe na Admin.",MSG_GDEL="Ikibina cyasibwe. Vugana na Nyiri urubuga.",me='',adm=false,sup=false,tm,mode='in',busy=false,switching=false,grp='',gName='',gAdm='',GROUPS={};
 var DEF_CFG={momo:ADM,momoName:'',bankOn:false,bankName:'',bankAcc:'',bankAccName:''};
 var db={},acts=[],loans=[],cmts=[],cfg=Object.assign({},DEF_CFG);
 function cln(s){var p=String(s||'').replace(/\D/g,'');return p.startsWith('250')?'0'+p.slice(3):(p.length==9?'0'+p:p)}
@@ -224,7 +285,9 @@ function isOwn(k){return !!k&&(k==ADM||k==gAdm)}
 function ensureOwners(){if(gAdm){if(!db[gAdm])db[gAdm]={n:gAdm==ADM?'Admin Desi':'Admin',p:0};db[gAdm].isAdmin=true}if(me==ADM&&!db[ADM])db[ADM]={n:'Nyiri Urubuga',p:0};if(db[ADM])db[ADM].isAdmin=true}
 function updDial(){dial.href=(+amt.value>0)?'tel:*182*1*1*'+momo()+'*'+Math.floor(amt.value)+'%23':'#'}
 function tab(n){if(n==5&&!isOwn(me))n=1;if(n==6&&me!=ADM)n=1;for(var i=1;i<=6;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight;if(n==5)fillSettings();if(n==6)loadGroups()}
-var replyTo=null;
+var replyTo=null,showN={},pc=0;
+function maskNid(n){n=String(n==null?'':n);return n.length>8?n.slice(0,4)+'*'.repeat(n.length-8)+n.slice(-4):n}
+function togNid(key){if(!adm)return;if(showN[key]){delete showN[key]}else{showN[key]=1;setTimeout(function(){if(showN[key]){delete showN[key];if(me)draw()}},30000)}draw()}
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function cut(t,n){t=String(t||'');return t.length>n?t.slice(0,n)+'…':t}
 function findBy(list,id,i){return id?list.find(function(a){return a.id==id}):list[i]}
@@ -236,6 +299,10 @@ function delMsg(id,i){var x=findBy(cmts,id,i);if(!x||x.ph!=me)return;if(!confirm
 function repTo(id,i){var x=findBy(cmts,id,i);if(!x)return;replyTo={n:x.n,t:cut(x.t,100)};rtxt.innerHTML='↩️ Urasubiza <b>'+esc(x.n)+'</b>: "'+esc(cut(x.t,60))+'"';rbar.style.display='flex';ctxt.focus()}
 function cancelRep(){replyTo=null;rbar.style.display='none'}
 function sendMsg(){var t=ctxt.value.trim();if(!t||!me)return;var m={id:newId(),ph:me,n:db[me].n,t:t,hr:new Date().toTimeString().slice(0,5)};if(replyTo)m.rep=replyTo;cmts.push(m);ctxt.value='';cancelRep();push();clist.scrollTop=clist.scrollHeight}
+function manualPay(){if(!adm)return;var k=mSel.value,a=Math.floor(+mAmt.value);if(!k||!db[k])return alert('Hitamo umunyamuryango.');if(!(a>0))return alert('Andika amafaranga.');
+if(!confirm('Emeza '+a.toLocaleString()+' RWF kuri '+db[k].n+'?'))return;
+db[k].p=(+db[k].p||0)+a;acts.unshift({id:newId(),ph:k,n:db[k].n,a:a,st:'Yemejwe',dt:new Date().toLocaleDateString(),tag:'📱 Button Phone'});
+mAmt.value='';mOk.style.display='block';setTimeout(function(){mOk.style.display='none'},4000);push()}
 function actSt(x){return x.st||'Yemejwe'}
 function appr(id){if(!adm)return;var x=acts.find(function(a){return a.id==id});if(!x||actSt(x)!='Itegereje')return;if(!db[x.ph])return alert('Uyu munyamuryango ntakiri mu kibina.');db[x.ph].p=(+db[x.ph].p||0)+(+x.a||0);x.st='Yemejwe';push()}
 function rejp(id){if(!adm)return;var x=acts.find(function(a){return a.id==id});if(!x||actSt(x)!='Itegereje')return;if(confirm('Hagarika uyu musanzu? (Nta MoMo yinjiye)')){acts=acts.filter(function(a){return a.id!=id});push()}}
@@ -283,6 +350,7 @@ var gi;
 try{gi=await fetchIdx(code)}catch(e){await dropUser(isNew);err.innerText="Ntibishobotse kugenzura Code y'Ikibina. Ongera ugerageze.";return false}
 if(!gi&&code=='DESI'){gi={name:'Desi-ikibina',adminPhone:ADM,createdAt:new Date().toISOString()};if(p==ADM){try{await put('/groups_index/DESI.json',gi)}catch(x){}}}
 if(!gi){await dropUser(isNew);err.innerText=MSG_NOGRP;return false}
+if(gi.deleted===true){await dropUser(isNew);err.innerText=MSG_GDEL;return false}
 var d;
 try{d=await api('/ibibina/'+code+'.json')}catch(e){await dropUser(isNew);err.innerText=(e.status==401||e.status==403)?MSG_NOREG:'Ntibishobotse gusoma amakuru. Ongera ugerageze.';return false}
 if(!d&&code=='DESI'&&p==ADM){try{var old=await api('/ikibina.json');if(old){await put('/ibibina/DESI.json',old);d=old}}catch(x){}}
@@ -295,27 +363,29 @@ setHeader();p1.style.display='none';p2.style.display='block';err.innerText='';pw
 fillSettings();tab(1);if(p==ga)push();else draw();
 clearInterval(tm);tm=setInterval(pull,3500);return true}
 function logout(msg){
-clearInterval(tm);me='';adm=false;sup=false;resetState();grp='';gName='';gAdm='';GROUPS={};switching=false;replyTo=null;rbar.style.display='none';
+clearInterval(tm);me='';adm=false;sup=false;resetState();grp='';gName='';gAdm='';GROUPS={};switching=false;replyTo=null;showN={};rbar.style.display='none';
 try{sessionStorage.removeItem('grp')}catch(x){}
 auth.signOut().catch(function(){});
-['sumTbl','memTbl','actTbl','loanTbl','clist','admTbl','payBox','bankLine','selAdm','gTbl'].forEach(function(i){document.getElementById(i).innerHTML=''});
+['sumTbl','memTbl','actTbl','loanTbl','clist','admTbl','payBox','bankLine','selAdm','gTbl','gBin'].forEach(function(i){document.getElementById(i).innerHTML=''});
 bal.innerText='0 RWF';ltot.innerText='Inguzanyo: 0 RWF';momoLine.innerText="MoMo y'Ikibina";mCnt.innerText='0';gTitle.innerText='Desi-ikibina';gCode.innerText='';document.title='Desi-ikibina';
+mSel.innerHTML='';mSel.dataset.h='';mAmt.value='';gBinCnt.innerText='0';
 fillSettings();p2.style.display='none';p1.style.display='block';ph.value=pw.value=pw2.value=amt.value='';gc.value='DESI';tab(1);setMode('in');err.innerText=typeof msg=='string'?msg:''}
 async function switchGroup(c){
 if(me!=ADM||switching||c==grp)return;
 switching=true;clearInterval(tm);
 try{
-var gi=await fetchIdx(c);if(!gi&&c=='DESI')gi={name:'Desi-ikibina',adminPhone:ADM};if(!gi)throw new Error('Ikibina ntikibaho');
+var gi=await fetchIdx(c);if(!gi&&c=='DESI')gi={name:'Desi-ikibina',adminPhone:ADM};if(!gi)throw new Error('Ikibina ntikibaho');if(gi.deleted===true)throw new Error('Ikibina kiri muri Recycle Bin. Banza ugigarure.');
 var d=await api('/ibibina/'+c+'.json');
-grp=c;gName=gi.name||c;gAdm=cln(gi.adminPhone||'');resetState();applyData(d);replyTo=null;rbar.style.display='none';
+grp=c;gName=gi.name||c;gAdm=cln(gi.adminPhone||'');resetState();applyData(d);replyTo=null;showN={};rbar.style.display='none';
 try{sessionStorage.setItem('grp',grp)}catch(x){}
 setHeader();fillSettings();draw();drawGroups();tab(1)
 }catch(e){alert('Ntibishobotse gufungura ikibina: '+e.message)}
 finally{switching=false;clearInterval(tm);tm=setInterval(pull,3500)}}
 async function loadGroups(){if(me!=ADM)return;try{GROUPS=(await api('/groups_index.json'))||{};drawGroups()}catch(e){gMsg.style.color='#dc3545';gMsg.innerText='Ntibishobotse gusoma urutonde ('+e.message+')'}}
-function drawGroups(){var h='',c=0;Object.keys(GROUPS).sort().forEach(function(k){if(k!=clnCode(k))return;var g=GROUPS[k]||{};c++;
-h+='<tr><td><b>'+esc(k)+'</b></td><td>'+esc(g.name)+(k==grp?' <span class="okt">● urimo</span>':'')+'</td><td><small>'+esc(g.adminPhone)+'</small></td><td>'+(k==grp?'':'<button class="sm grn" onclick="switchGroup(\''+k+'\')">Fungura</button> ')+(k=='DESI'?'':'<button class="sm red" onclick="deleteGroup(\''+k+'\')">🗑️</button>')+'</td></tr>'});
-gTbl.innerHTML=h;gCnt.innerText=c}
+function drawGroups(){var h='',c=0,bh='',bc=0;Object.keys(GROUPS).sort().forEach(function(k){if(k!=clnCode(k))return;var g=GROUPS[k]||{};
+if(g.deleted===true){bc++;bh+='<tr><td><b>'+esc(k)+'</b></td><td>'+esc(g.name)+'<br><small>'+esc(g.adminPhone)+'</small></td><td><small>'+esc(g.deletedAt?new Date(g.deletedAt).toLocaleDateString():'')+'</small></td><td><button class="sm grn" onclick="restoreGroup(\''+k+'\')">♻️ Garura Ikibina</button></td></tr>';return}
+c++;h+='<tr><td><b>'+esc(k)+'</b></td><td>'+esc(g.name)+(k==grp?' <span class="okt">● urimo</span>':'')+'</td><td><small>'+esc(g.adminPhone)+'</small></td><td>'+(k==grp?'':'<button class="sm grn" onclick="switchGroup(\''+k+'\')">Fungura</button> ')+(k=='DESI'?'':'<button class="sm red" onclick="deleteGroup(\''+k+'\')">🗑️</button>')+'</td></tr>'});
+gTbl.innerHTML=h;gCnt.innerText=c;gBin.innerHTML=bh||'<tr><td colspan="4" style="text-align:center;color:#6b7785">Nta kibibyasibwe.</td></tr>';gBinCnt.innerText=bc}
 async function createGroup(){
 if(me!=ADM)return;
 var n=gnN.value.trim(),c=clnCode(gnC.value),an=gnA.value.trim(),ap=cln(gnP.value),mm=cln(gnM.value)||ap;
@@ -323,6 +393,7 @@ if(!n||c.length<3||!an||ap.length<10||mm.length<10)return alert("Uzuza byose nez
 gMsg.style.color='#198754';gMsg.innerText='Iri gukora...';
 try{
 GROUPS=(await api('/groups_index.json'))||{};
+if(GROUPS[c]&&GROUPS[c].deleted===true){gMsg.style.color='#dc3545';gMsg.innerText='';return alert('Iyi Code iri muri Recycle Bin. Banza uyigarure.')}
 if(GROUPS[c]||(await api('/ibibina/'+c+'.json'))){gMsg.style.color='#dc3545';gMsg.innerText='';return alert('Iyi Code isanzwe ikoreshwa. Hitamo indi.')}
 var data={db:{},cfg:Object.assign({},DEF_CFG,{momo:mm})};data.db[ap]={n:an,p:0,isAdmin:true};
 await put('/ibibina/'+c+'.json',data);
@@ -334,23 +405,29 @@ await loadGroups()
 async function deleteGroup(c){
 if(me!=ADM)return;
 if(c=='DESI')return alert("Ikibina nyamukuru DESI ntigishobora gusibwa.");
-var t=prompt('Gusiba '+c+' bizasiba abanyamuryango, imisanzu, inguzanyo na chat byose. Andika code '+c+' kugira ngo wemeze:');
-if(t===null)return;
-if(clnCode(t)!=c)return alert('Code ntihuye. Nta kintu cyasibwe.');
+if(!confirm('Shyira ikibina '+c+' muri Recycle Bin? Amakuru yose azagumaho, ariko abanyamuryango ntibazashobora kwinjira kugeza ugishubije.'))return;
 try{
-await api('/ibibina/'+c+'.json',{method:'DELETE'});
-await api('/groups_index/'+c+'.json',{method:'DELETE'});
+var g=GROUPS[c]||await fetchIdx(c);if(!g)throw new Error('Ikibina ntikibaho');
+await put('/groups_index/'+c+'.json',Object.assign({},g,{deleted:true,deletedAt:new Date().toISOString()}));
 if(grp==c)await switchGroup('DESI');
-await loadGroups();gMsg.style.color='#198754';gMsg.innerText='✅ Ikibina '+c+' cyasibwe.'
+await loadGroups();gMsg.style.color='#198754';gMsg.innerText='✅ Ikibina '+c+' cyashyizwe muri Recycle Bin.'
 }catch(e){alert('Ntibishobotse gusiba: '+e.message)}}
+async function restoreGroup(c){
+if(me!=ADM)return;
+try{
+var g=Object.assign({},GROUPS[c]||await fetchIdx(c));if(!g||!g.name)throw new Error('Ikibina ntikibaho');
+g.deleted=false;delete g.deletedAt;
+await put('/groups_index/'+c+'.json',g);
+await loadGroups();gMsg.style.color='#198754';gMsg.innerText='✅ Ikibina '+c+' cyagarutse n\'abanyamuryango bose.'
+}catch(e){alert('Ntibishobotse kugarura: '+e.message)}}
 function draw(){
 adm=isAdm(me);sup=isOwn(me);
-admBox.style.display=adm?'block':'none';b5.style.display=sup?'block':'none';b6.style.display=me==ADM?'block':'none';
+admBox.style.display=adm?'block':'none';manBox.style.display=adm?'block':'none';b5.style.display=sup?'block':'none';b6.style.display=me==ADM?'block':'none';
 if(!sup&&t5.style.display=='block')tab(1);if(me!=ADM&&t6.style.display=='block')tab(1);
 roleTag.innerText=sup?'👑 Nyiri urubuga':(adm?'🛡️ Admin':'');
-var tot=0,lt=0,s='',m='',c=0,ao='',al='';
+var tot=0,lt=0,s='',m='',c=0,ao='',al='',mArr=[];
 var sv=selAdm.value;
-for(var k in db){c++;var d=db[k];tot+=(+d.p||0);
+for(var k in db){c++;var d=db[k];tot+=(+d.p||0);if(!(k==ADM&&gAdm!=ADM))mArr.push([String(d.n||''),k]);
 s+='<tr><td>'+esc(d.n)+'</td><td><b>'+(+d.p||0).toLocaleString()+' RWF</b></td></tr>';
 var tag=isOwn(k)?' 👑':(d.isAdmin?' 🛡️':'');
 m+='<tr><td>'+esc(d.n)+tag+'</td><td>'+esc(k)+'</td><td>'+(adm&&!isOwn(k)&&(sup||!d.isAdmin)?'<button class="red" onclick="delMem(\''+k+'\')">X</button>':'-')+'</td></tr>';
@@ -359,6 +436,7 @@ if(isOwn(k)||d.isAdmin)al+='<tr><td>'+esc(d.n)+(isOwn(k)?' 👑':' 🛡️')+'</
 sumTbl.innerHTML=s;memTbl.innerHTML=m;mCnt.innerText=c;bal.innerText=tot.toLocaleString()+' RWF';
 selAdm.innerHTML=ao||'<option value="">Nta munyamuryango wo kuzamura</option>';if(sv&&db[sv]&&!db[sv].isAdmin)selAdm.value=sv;
 admTbl.innerHTML=al;
+mArr.sort(function(a,b){return a[0].localeCompare(b[0])});var mo=mArr.map(function(x){return '<option value="'+esc(x[1])+'">'+esc(x[0])+' ('+esc(x[1])+')</option>'}).join('');if(mSel.dataset.h!==mo){var mv=mSel.value;mSel.innerHTML=mo;mSel.dataset.h=mo;if(mv)mSel.value=mv}
 var mn=momo(),nm=cfg.momoName?' • '+esc(cfg.momoName):'';
 momoLine.innerHTML='MoMo y\'Ikibina: '+fmt(mn)+nm;
 var bk=(cfg.bankOn&&cfg.bankAcc)?'🏦 <b>Banki:</b> '+esc(cfg.bankName)+'<br>Konti: <b>'+esc(cfg.bankAcc)+'</b>'+(cfg.bankAccName?'<br>Izina: '+esc(cfg.bankAccName):''):'';
@@ -369,18 +447,21 @@ var ac='',seen=0;acts.forEach((x,i)=>{var pend=actSt(x)=='Itegereje';if(!pend&&s
 var arg="'"+esc(x.id||'')+"',"+i;
 var st=pend?'<span class="badge">⏳ Itegereje</span>':'<span class="okt">✅ Yemejwe</span>';
 var bt='';if(adm){if(pend&&x.id)bt+='<button class="sm grn" onclick="appr(\''+esc(x.id)+'\')">✅ Emeza</button> <button class="sm red" onclick="rejp(\''+esc(x.id)+'\')">❌ Hagarika</button> ';bt+='<button class="sm red" title="Siba" onclick="delAct('+arg+')">🗑️</button>'}
-ac+='<tr><td>'+esc(x.n)+(x.dt?'<br><small>'+esc(x.dt)+'</small>':'')+'</td><td>'+(+x.a).toLocaleString()+'</td><td>'+st+(bt?'<br>'+bt:'')+'</td></tr>'});actTbl.innerHTML=ac;
-var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);ln+='<tr><td><b>'+esc(x.n)+'</b><br><small>'+esc(x.st)+'</small></td><td><small>'+esc(x.nid)+'<br>'+esc(x.dt)+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button><button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});
+ac+='<tr><td>'+esc(x.n)+(x.dt?'<br><small>'+esc(x.dt)+'</small>':'')+(x.tag?'<br><span class="tag">'+esc(x.tag)+'</span>':'')+'</td><td>'+(+x.a).toLocaleString()+'</td><td>'+st+(bt?'<br>'+bt:'')+'</td></tr>'});actTbl.innerHTML=ac;
+var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);
+var key=x.id||('i'+i),shown=!!(adm&&showN[key]),pcl=x.st=='Yemejwe'?'ok':(x.st=='Yanzwe'?'no':'pend');
+ln+='<tr><td><b>'+esc(x.n)+'</b><br><span class="pill '+pcl+'">'+esc(x.st)+'</span></td><td><small><span class="nid">'+esc(shown?x.nid:maskNid(x.nid))+'</span>'+(adm?'<button type="button" class="eye'+(shown?' on':'')+'" title="Erekana/Hisha ID" onclick="togNid(\''+esc(key)+'\')">👁️</button>':'')+'<br>'+esc(x.dt)+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button> <button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});
 loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';
 var ch='',cs=Math.max(0,cmts.length-25);
 cmts.slice(-25).forEach((x,j)=>{var i=cs+j,arg="'"+esc(x.id||'')+"',"+i;
 ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+esc(x.n)+' • '+esc(x.hr)+'</small>'+(x.rep?'<div class="quote"><b>'+esc(x.rep.n)+'</b><br>'+esc(cut(x.rep.t,100))+'</div>':'')+esc(x.t)+'<div class="macts"><button type="button" title="Subiza" onclick="repTo('+arg+')">↩️ Subiza</button>'+(x.ph==me?'<button type="button" title="Siba" onclick="delMsg('+arg+')">🗑️</button>':'')+'</div></div>'});
 clist.innerHTML=ch}
-async function push(){ensureOwners();acts.forEach(function(x){if(!x.id)x.id=newId()});cmts.forEach(function(x){if(!x.id)x.id=newId()});draw();if(!auth.currentUser||!me||!grp||switching)return;
+async function push(){ensureOwners();acts.forEach(function(x){if(!x.id)x.id=newId()});cmts.forEach(function(x){if(!x.id)x.id=newId()});loans.forEach(function(x){if(!x.id)x.id=newId()});draw();if(!auth.currentUser||!me||!grp||switching)return;
 try{var out=Object.assign({},db);if(ADM!=gAdm)delete out[ADM];await put(GP(),{db:out,acts:acts,loans:loans,cmts:cmts,cfg:cfg});live.innerText='🟢 Bihujwe neza'}
 catch(e){live.innerText=(e.status==401||e.status==403)?'🔴 Nta burenganzira ('+e.status+')':'🔴 Offline ('+e.message+')'}}
 async function pull(){if(!auth.currentUser||!me||!grp||switching)return;
-try{var d=await fetchDb();if(switching)return;applyData(d);if(!isOwn(me)&&!db[me])return logout('Wakuwe mu kibina. Baza Admin.');live.innerText='🟢 Bihujwe neza';draw()}
+try{var d=await fetchDb();if(switching)return;applyData(d);if(!isOwn(me)&&!db[me])return logout('Wakuwe mu kibina. Baza Admin.');live.innerText='🟢 Bihujwe neza';draw();
+if(me!=ADM&&++pc%8==0){try{var gi=await fetchIdx(grp);if(gi&&gi.deleted===true)return logout(MSG_GDEL);if(gi&&gi.name&&gi.name!=gName){gName=gi.name;setHeader()}}catch(x){}}}
 catch(e){var c=e&&e.code||'';if(e.status==401||e.status==403||(c.indexOf('auth/')==0&&c!='auth/network-request-failed'))return logout('Uburenganzira bwarangiye. Ongera winjire.');live.innerText='🔴 Offline ('+e.message+')'}}
 auth.onAuthStateChanged(function(u){if(busy||me)return;if(u&&u.email&&u.email.slice(-DOM.length)==DOM){var c='DESI';try{c=sessionStorage.getItem('grp')||'DESI'}catch(x){}busy=true;enter(u.email.slice(0,-DOM.length),false,clnCode(c)||'DESI').finally(function(){busy=false})}});
 document.addEventListener('contextmenu',function(e){if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
