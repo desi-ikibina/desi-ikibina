@@ -150,6 +150,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .stat:last-child{border-bottom:0}
 .stat b{font-size:15px;color:var(--teal-d)}
 .sub{font-size:12px;color:var(--mut);margin:4px 0}
+.lang{display:flex;gap:6px;margin:6px 0 8px}.lang button{flex:1;width:auto;margin:0;padding:7px 8px;font-size:12px;background:#eef2f4;color:#4b5b66;box-shadow:none}.lang button.act{background:var(--teal);color:#fff}
+.onl{font-size:10px;color:#198754;font-weight:700;white-space:nowrap}.apb{color:#146c43;font-weight:700}.tw{overflow-x:auto}
 @media(max-width:380px){body{padding-left:8px;padding-right:8px}.box{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -192,6 +194,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       <text x="150" y="254" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#1b5e20">Ikizere, Igihe, Umwanya w'amafaranga yawe</text>
     </svg>
   </div>
+  <div class="lang" data-nt><button type="button" data-l="rw" class="act" onclick="setLang('rw')">🇷🇼 Kinyarwanda</button><button type="button" data-l="en" onclick="setLang('en')">🇬🇧 English</button></div>
   <div class="nav" style="margin-bottom:10px">
     <button type="button" class="act" id="mIn" onclick="setMode('in')">Injira</button>
     <button type="button" id="mAct" onclick="setMode('act')">Emeza Konti (Shyiraho Password)</button>
@@ -215,6 +218,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <button class="ghost" onclick="logout()">Sohoka</button>
   <h1 id="gTitle">Desi-ikibina</h1>
   <div style="text-align:center;font-size:11px;color:#667781;margin-bottom:4px">Kode: <b id="gCode"></b></div>
+  <div class="lang" data-nt><button type="button" data-l="rw" class="act" onclick="setLang('rw')">🇷🇼 Kinyarwanda</button><button type="button" data-l="en" onclick="setLang('en')">🇬🇧 English</button></div>
   <div id="live" style="text-align:center;font-size:11px;color:#198754;font-weight:bold">🟡 Iri guhuza...</div>
   <p style="margin:5px 0;font-size:14px">Murakaza neza, <b id="who" style="color:#008080"></b>! <span id="roleTag" style="font-size:11px"></span></p>
   <div class="card hero">
@@ -230,6 +234,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <button id="b3" onclick="tab(3)">💬 Chat</button>
     <button id="b4" onclick="tab(4)">👥 Abantu</button>
     <button id="b7" onclick="tab(7)">📁 Raporo</button>
+    <button id="b8" onclick="tab(8)">📅 Amateka Yanjye</button>
     <button id="b5" onclick="tab(5)" style="display:none">👑 Nyiri</button>
     <button id="b6" onclick="tab(6)" style="display:none">🏢 Ibibina</button>
   </div>
@@ -237,7 +242,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <h3>Ishyura na MoMo</h3>
     <div class="card" id="payBox"></div>
     <input id="amt" type="number" oninput="updDial()" placeholder="Amafaranga (RWF)">
-    <a id="dial" href="#" class="ylw" onclick="var a=Math.floor(+amt.value);if(a<=0){alert('Andika amafaranga');return false}acts.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ph:me,n:db[me].n,a:a,st:'Itegereje',dt:new Date().toLocaleDateString()});setTimeout(function(){amt.value='';updDial()},600);pok.style.display='block';setTimeout(()=>pok.style.display='none',8000);push()">📱 Ishyura na MoMo Ubu</a>
+    <a id="dial" href="#" class="ylw" onclick="return payNow()">📱 Ishyura na MoMo Ubu</a>
     <div id="pok" class="note-ok">✅ Shyiramo PIN ya MoMo wemeze. Umusanzu wawe uragaragara numara kwemezwa na Admin.</div>
     <details class="man" id="manBox" style="display:none">
       <summary>➕ Andika Umusanzu w'Uwishyuye (Button Phone)</summary>
@@ -264,7 +269,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <input id="lid" maxlength="16" placeholder="Indangamuntu (Imibare 16)">
     <input id="lamt" type="number" placeholder="Amafaranga">
     <input id="ldate" type="date">
-    <button class="org" onclick="if(lid.value.trim().length!=16)return alert('ID ni imibare 16');if(+lamt.value<=0||!ldate.value)return alert('Uzuza byose');loans.unshift({id:newId(),n:db[me].n,nid:lid.value.trim(),a:+lamt.value,dt:ldate.value,st:'Itegereje'});lid.value=lamt.value=ldate.value='';push()">Saba Inguzanyo</button>
+    <button class="org" onclick="reqLoan()">Saba Inguzanyo</button>
     <h3 style="color:#fd7e14">Abagujije</h3><table class="r3"><thead><tr><th style="background:#fd7e14">Izina</th><th style="background:#fd7e14">ID & Itariki</th><th style="background:#fd7e14">RWF</th></tr></thead><tbody id="loanTbl"></tbody></table>
   </div>
   <div class="pane" id="t3" style="display:none">
@@ -304,6 +309,23 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     </div>
     <h3>📁 Raporo zabitswe</h3>
     <div id="arcList"></div>
+  </div>
+  <div class="pane" id="t8" style="display:none">
+    <h3>📅 Amateka Yanjye y'Ukwezi</h3>
+    <div class="sub">🔒 Ibi ni ibyawe wenyine. Nta wundi munyamuryango ubibona.</div>
+    <div class="card" id="hSum"></div>
+    <h3>Ukwezi ku kwezi</h3>
+    <div class="tw"><table><thead><tr><th>Ukwezi</th><th>Imisanzu</th><th>Inguzanyo</th><th>Ihazabu</th><th>Yahawe</th></tr></thead><tbody id="hTbl"></tbody></table></div>
+    <h3 style="color:#fd7e14">Amateka y'Inguzanyo Zanjye</h3>
+    <table class="r3"><thead><tr><th style="background:#fd7e14">Itariki</th><th style="background:#fd7e14">Uko bimeze</th><th style="background:#fd7e14">RWF</th></tr></thead><tbody id="hLoan"></tbody></table>
+    <details class="man" id="penAdm" style="display:none">
+      <summary>⚠️ Andika Ihazabu (Penalty)</summary>
+      <select id="penSel"></select>
+      <input id="penAmt" type="number" inputmode="numeric" placeholder="Amafaranga y'ihazabu (RWF)">
+      <input id="penNote" maxlength="80" placeholder="Impamvu (si ngombwa)">
+      <button type="button" class="org" onclick="addPenalty()">Emeza Ihazabu</button>
+      <div id="penList"></div>
+    </details>
   </div>
   <div class="pane" id="t5" style="display:none">
     <div class="supbox">
@@ -350,10 +372,15 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       <p style="font-size:12px;color:#6b7785;margin:4px 0">Amakuru y'ibi bibina aracyahari. Kubigarura bizagarura abanyamuryango n'amafaranga byose.</p>
       <table><thead><tr><th>Kode</th><th>Izina</th><th>Yasibwe</th><th></th></tr></thead><tbody id="gBin"></tbody></table>
     </div>
+    <div class="supbox">
+      <b>🕵️ Ibyasibwe na ba-Admin (Audit Log) (<span id="audCnt">0</span>)</b> <button class="sm" style="float:right" onclick="loadAudit()">↻</button>
+      <div class="tw"><table><thead><tr><th>Itariki/Isaha</th><th>Kode</th><th>Admin</th><th>Ibyasibwe</th><th>Amafaranga</th></tr></thead><tbody id="audBody"></tbody></table></div>
+    </div>
   </div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyB4XqsWjrShEFMUgXw_-NvlVdUmimM51qs",
@@ -380,35 +407,145 @@ function clnCode(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').
 function isOwn(k){return !!k&&(k==ADM||k==gAdm)}
 function ensureOwners(){if(gAdm){if(!db[gAdm])db[gAdm]={n:gAdm==ADM?'Admin Desi':'Admin',p:0};db[gAdm].isAdmin=true}if(me==ADM&&!db[ADM])db[ADM]={n:'Nyiri Urubuga',p:0};if(db[ADM])db[ADM].isAdmin=true}
 function updDial(){dial.href=(+amt.value>0)?'tel:*182*1*1*'+momo()+'*'+Math.floor(amt.value)+'%23':'#'}
-function tab(n){if(n==5&&!isOwn(me))n=1;if(n==6&&me!=ADM)n=1;for(var i=1;i<=7;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight;if(n==5)fillSettings();if(n==6)loadGroups()}
+function tab(n){if(n==5&&!isOwn(me))n=1;if(n==6&&me!=ADM)n=1;for(var i=1;i<=8;i++){document.getElementById('t'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).className=i==n?'act':''}if(n==3)clist.scrollTop=clist.scrollHeight;if(n==5)fillSettings();if(n==6){loadGroups();loadAudit()}if(n==8)drawHist()}
 var replyTo=null,showN={},pc=0,openArc={};
+var LANG='rw';try{LANG=localStorage.getItem('lang')=='en'?'en':'rw'}catch(x){}
+var pres={},presRef=null,connRef=null,connH=null,presLis=null,lastRaw='',cacheT=0,AUD={},pulling=0,drT=0,ADMK={db:1,payouts:1,archives:1,cfg:1},ARR={acts:1,loans:1,cmts:1,payouts:1,archives:1};
+var currentUser={get name(){return db[me]?db[me].n:me},get ph(){return me}};
+/* ===== i18n (Kinyarwanda <-> English) ===== */
+var EN=Object.assign(Object.create(null),{"Injira":"Log in","Emeza Konti (Shyiraho Password)":"Activate Account (Set Password)","Injira mu Kibina":"Enter the Group","Emeza Konti":"Activate Account","Ikizere, Igihe, Umwanya w'amafaranga yawe":"Trust, Time, a place for your money","Code y'Ikibina (urugero: DESI)":"Group Code (e.g. DESI)","Nimero ya telefone":"Phone number","Umubare w'ibanga (Password, nibura 6)":"Password (at least 6)","Subiramo Password":"Repeat password","Koresha Code y'Ikibina na nimero Admin yakwandikishijeho. Hitamo password yawe bwite uzajya ukoresha winjira.":"Use the Group Code and the phone number the Admin registered for you. Choose your own password to log in with.","📲 Shyira App muri Telefoni / Mudasobwa":"📲 Install App on Phone / Computer","Siga":"Close",
+"Nimero yawe ntiyanditse mu kibina. Banza ubwire Admin akwandike.":"Your number is not registered in the group. Ask the Admin to add you first.","Code y'Ikibina ntibaho. Genzura code wahawe na Admin.":"Group Code does not exist. Check the code the Admin gave you.","Ikibina cyasibwe. Vugana na Nyiri urubuga.":"This group was deleted. Contact the platform owner.","Andika Code y'Ikibina.":"Enter the Group Code.","Andika nimero ya telefone yuzuye.":"Enter a complete phone number.","Password igomba kuba nibura inyuguti 6.":"Password must be at least 6 characters.","Password zombi ntizihura.":"The two passwords do not match.","Iri kugenzura...":"Checking...","Iyi konti isanzwe yemejwe. Hitamo \"Injira\".":"This account is already activated. Choose \"Log in\".","Nimero cyangwa password si byo. Niba ari ubwa mbere, hitamo \"Emeza Konti\".":"Wrong number or password. If this is your first time, choose \"Activate Account\".","Wagerageje kenshi. Gerageza nyuma gato.":"Too many attempts. Try again shortly.","Ntibishobotse guhuza na interineti.":"Could not connect to the internet.","Password ni ngufi cyane (nibura inyuguti 6).":"Password is too short (at least 6 characters).","Ntibishobotse kugenzura Code y'Ikibina. Ongera ugerageze.":"Could not verify the Group Code. Try again.","Ntibishobotse gusoma amakuru. Ongera ugerageze.":"Could not read the data. Try again.","Uburenganzira bwarangiye. Ongera winjire.":"Your session expired. Please log in again.","Wakuwe mu kibina. Baza Admin.":"You were removed from the group. Ask the Admin.",
+"Sohoka":"Log out","Kode:":"Code:","Murakaza neza,":"Welcome,","Amafaranga y'Ikibina":"Group Funds","Inguzanyo":"Loans","Yasohotse / Yagabanywe":"Paid out / Shared","MoMo y'Ikibina":"Group MoMo","Yihari mu kibina":"Available in group","🏠 Imisanzu":"🏠 Contributions","💰 Inguzanyo":"💰 Loans","💬 Chat":"💬 Chat","👥 Abantu":"👥 Members","📁 Raporo":"📁 Reports","👑 Nyiri":"👑 Owner","🏢 Ibibina":"🏢 Groups","📅 Amateka Yanjye":"📅 My History","👑 Nyiri urubuga":"👑 Platform Owner","🟡 Iri guhuza...":"🟡 Connecting...","🟢 Bihujwe neza":"🟢 Synced","Banki:":"Bank:","Konti:":"Account:","Izina":"Name",
+"Ishyura na MoMo":"Pay with MoMo","Amafaranga (RWF)":"Amount (RWF)","📱 Ishyura na MoMo Ubu":"📱 Pay with MoMo Now","Andika amafaranga":"Enter the amount","✅ Shyiramo PIN ya MoMo wemeze. Umusanzu wawe uragaragara numara kwemezwa na Admin.":"✅ Enter your MoMo PIN to confirm. Your contribution will show once the Admin approves it.","➕ Andika Umusanzu w'Uwishyuye (Button Phone)":"➕ Record a Member's Contribution (Button Phone)","Emeza Umusanzu":"Confirm Contribution","✅ Umusanzu wanditswe.":"✅ Contribution recorded.","💸 Tanga / Gabana Amafaranga (Kurya Ikibina)":"💸 Pay Out / Share Money (Group Payout)","Amafaranga yatanzwe (RWF)":"Amount paid out (RWF)","Icyo ari cyo (urugero: Ugezweho uyu munsi, Igabana ry'iminsi 30)":"Reason (e.g. Today's turn, 30-day share)","Emeza Gutanga":"Confirm Payout","✅ Byanditswe. Amafaranga y'ikibina yagabanutse.":"✅ Saved. The group funds have decreased.","Uko Bishyura":"Payment Summary","Umusanzu":"Contribution","Imisanzu iheruka":"Recent Contributions","Uko bimeze":"Status","💸 Abamaze Kurya / Kugabana":"💸 Payouts / Shares Received","Itariki":"Date","Uwahawe":"Recipient","Icyo ari cyo":"Reason","Nta wari wafata amafaranga.":"No payouts yet.","Bagabanye Bose":"Shared to All","Siba":"Delete","✅ Emeza":"✅ Approve","❌ Hagarika":"❌ Reject","⏳ Itegereje":"⏳ Pending","✅ Yemejwe":"✅ Approved","Itegereje":"Pending","Yemejwe":"Approved","Yanzwe":"Rejected","✅ Yemejwe na":"✅ Approved by","❌ Yanzwe na":"❌ Rejected by","Hitamo umunyamuryango.":"Select a member.","Andika amafaranga.":"Enter the amount.","Hitamo uwo uha amafaranga.":"Select who receives the money.","Uyu munyamuryango ntakiri mu kibina.":"This member is no longer in the group.","Urashaka gusiba uyu musanzu?":"Delete this contribution?","Urashaka gusiba ubu butumwa?":"Delete this message?","Hagarika uyu musanzu? (Nta MoMo yinjiye)":"Reject this contribution? (No MoMo received)","Kura?":"Remove?","Uzuza neza":"Fill in correctly","Hitamo umwaka.":"Select a year.",
+"Saba Inguzanyo":"Request a Loan","Indangamuntu (Imibare 16)":"National ID (16 digits)","Amafaranga":"Amount","Abagujije":"Borrowers","ID & Itariki":"ID & Date","Erekana/Hisha ID":"Show/Hide ID","ID ni imibare 16":"ID must be 16 digits","Uzuza byose":"Fill in everything",
+"Chat y'Abanyamuryango":"Members Chat","Andika ubutumwa...":"Type a message...","↩️ Subiza":"↩️ Reply","Subiza":"Reply",
+"🔐 Admin: Andika Abanyamuryango":"🔐 Admin: Register Members","Amazina":"Names","+ Andika":"+ Add","Benshi: Izina, Nimero (umwe kuri buri murongo)":"Many: Name, Number (one per line)","+ Emeza List":"+ Confirm List","Abanyamuryango (":"Members (","Nimero":"Number","Vamo":"Remove",
+"📥 Bika Raporo mu Bubiko":"📥 Save Report to Archive","Igihe / Icyiciro (urugero: Ukuboza 2026, Icyiciro cya 1 - Iminsi 30)":"Period / Cycle (e.g. December 2026, Cycle 1 - 30 days)","🔄 Soza Icyiciro (Subiza imisanzu ya bose kuri 0 RWF nyuma yo kubika)":"🔄 Close the Cycle (reset everyone's contributions to 0 RWF after saving)","Raporo ibika: amafaranga yakusanyijwe, ayasohotse, imisanzu ya buri munyamuryango n'abamaze kurya. Niba utasoje icyiciro, irinde kubika kimwe kabiri kugira ngo igiteranyo cy'umwaka kitikuba.":"The report stores: money collected, paid out, each member's contributions and who received payouts. If you haven't closed the cycle, avoid saving twice so the yearly total isn't doubled.","✅ Raporo yabitswe mu bubiko.":"✅ Report saved to the archive.","📊 Igiteranyo cy'Umwaka":"📊 Yearly Total","📁 Raporo zabitswe":"📁 Saved Reports","Yakusanyijwe":"Collected","Yasigaye":"Remaining","Raporo zabitswe":"Saved reports","Imisanzu ya buri munyamuryango":"Each member's contributions","Nta makuru.":"No data.","Nta wafashe amafaranga muri iki gihe.":"Nobody received money in this period.","🗑️ Siba Raporo":"🗑️ Delete Report","Nta raporo irabikwa.":"No reports saved yet.","🔄 Icyiciro cyasojwe":"🔄 Cycle closed",
+"👑 Nyiri Urubuga: Abayobozi (Admins)":"👑 Platform Owner: Administrators (Admins)","+ Mushyireho Admin":"+ Make Admin","Abayobozi bariho":"Current Admins","⚙️ Amakuru yo Kwishyura":"⚙️ Payment Details","Nimero ya MoMo":"MoMo number","Izina rya MoMo (Account Name)":"MoMo name (Account Name)","Banki (si ngombwa)":"Bank (optional)","Erekana Konti ya Banki":"Show Bank Account","Izina rya Banki (urugero: BK)":"Bank name (e.g. BK)","Nimero ya Konti":"Account number","Izina rya Konti (Account Name)":"Account name","💾 Bika Impinduka":"💾 Save Changes","✅ Byabitswe. Abanyamuryango bose barabibona.":"✅ Saved. All members can see it.","Kuraho":"Remove","Nyiri":"Owner","Nta munyamuryango wo kuzamura":"No member to promote",
+"🏢 Gucunga Ibibina (Platform Owner)":"🏢 Manage Groups (Platform Owner)","Fungura Ikibina gishya":"Open a new Group","Izina ry'Ikibina":"Group name","Code y'Ikibina (A-Z, 0-9; urugero: TERIMBERE)":"Group Code (A-Z, 0-9; e.g. TERIMBERE)","Izina rya Admin w'Ikibina":"Group Admin name","Telefone ya Admin":"Admin phone","MoMo y'Ikibina (iyo itanditswe hakoreshwa iya Admin)":"Group MoMo (Admin's is used if blank)","+ Fungura Ikibina":"+ Open Group","Ibibina byose (":"All groups (","Kode":"Code","🗑️ Ibibina byasibwe (Recycle Bin) (":"🗑️ Deleted groups (Recycle Bin) (","Amakuru y'ibi bibina aracyahari. Kubigarura bizagarura abanyamuryango n'amafaranga byose.":"These groups' data is still kept. Restoring brings back all members and money.","Yasibwe":"Deleted","♻️ Garura Ikibina":"♻️ Restore Group","Fungura":"Open","● urimo":"● current","Nta kibibyasibwe.":"No deleted groups.",
+"🕵️ Ibyasibwe na ba-Admin (Audit Log) (":"🕵️ Deleted by Admins (Audit Log) (","Itariki/Isaha":"Date/Time","Ibyasibwe":"Details","♻️ Garura (Restore)":"♻️ Restore","✅ Garuwe":"✅ Restored","Nta cyasibwe.":"Nothing deleted.","Garura iki kintu?":"Restore this item?",
+"📅 Amateka Yanjye y'Ukwezi":"📅 My Monthly History","🔒 Ibi ni ibyawe wenyine. Nta wundi munyamuryango ubibona.":"🔒 This is private to you. No other member can see it.","Ukwezi ku kwezi":"Month by month","Ukwezi":"Month","Imisanzu":"Contributions","Ihazabu":"Penalties","Yahawe":"Received","Amateka y'Inguzanyo Zanjye":"My Loan History","Imisanzu yose":"Total contributions","Inguzanyo zemewe":"Approved loans","Ihazabu zose":"Total penalties","Yahawe (Kurya/Kugabana)":"Received (Payouts)","Asigaye (Net)":"Net balance","Itazwi":"Unknown","Nta nguzanyo.":"No loans.","Nta mateka.":"No history yet.","⚠️ Andika Ihazabu (Penalty)":"⚠️ Record a Penalty","Amafaranga y'ihazabu (RWF)":"Penalty amount (RWF)","Impamvu (si ngombwa)":"Reason (optional)","Emeza Ihazabu":"Confirm Penalty","Nta hazabu irandikwa.":"No penalties recorded.","⚠️ Ihazabu":"⚠️ Penalty"});
+var PAT=[[/^Yakusanyijwe mu Mwaka (\d+)$/,'Collected in $1'],[/^Yasohotse \/ Yagabanywe mu Mwaka (\d+)$/,'Paid out / Shared in $1'],[/^Emeza gutanga (\S+) RWF kuri (.+)\?$/,'Confirm paying out $1 RWF to $2?'],[/^Emeza (\S+) RWF kuri (.+)\?$/,'Confirm $1 RWF for $2?'],[/^Emeza ihazabu ya (\S+) RWF kuri (.+)\?$/,'Confirm penalty of $1 RWF for $2?'],[/^Amafaranga ari mu kibina ni (\S+) RWF\. Ntushobora gutanga arenze ayo\.$/,'Group funds are $1 RWF. You cannot pay out more than that.']];
+var SUB=[['✅ Yariye','✅ Paid out']];
+function trT(t){if(t in EN)return EN[t];var i=t.indexOf(': ');if(i>0&&(t.slice(0,i) in EN))return EN[t.slice(0,i)]+': '+t.slice(i+2);for(var j=0;j<PAT.length;j++)if(PAT[j][0].test(t))return t.replace(PAT[j][0],PAT[j][1]);SUB.forEach(function(p){t=t.split(p[0]).join(p[1])});return t}
+function trText(s){var t=String(s).trim();if(!t)return s;var r=trT(t);return r===t?s:String(s).replace(t,r)}
+function tr(s){return LANG=='en'?trText(s):s}
+function i18nWalk(root){root=root||document.body;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=w.nextNode())L.push(n);
+L.forEach(function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||(p.closest&&p.closest('[data-nt]')))return;if(n._o===undefined)n._o=n.nodeValue;var v=LANG=='en'?trText(n._o):n._o;if(n.nodeValue!==v)n.nodeValue=v});
+root.querySelectorAll('[placeholder],[title]').forEach(function(e){['placeholder','title'].forEach(function(a){if(!e.hasAttribute(a))return;var k='_o'+a;if(e[k]===undefined)e[k]=e.getAttribute(a);var v=LANG=='en'?trText(e[k]):e[k];if(e.getAttribute(a)!==v)e.setAttribute(a,v)})})}
+function resetH(){Array.prototype.forEach.call(document.querySelectorAll('[id]'),function(e){e._h=null;if(e.dataset&&e.dataset.h)e.dataset.h=''})}
+function setLang(l){LANG=l=='en'?'en':'rw';try{localStorage.setItem('lang',LANG)}catch(x){}document.documentElement.lang=LANG;Array.prototype.forEach.call(document.querySelectorAll('.lang button'),function(b){b.className=b.getAttribute('data-l')==LANG?'act':''});resetH();i18nWalk(document.body);if(me)draw()}
+(function(){var a=window.alert,c=window.confirm;window.alert=function(s){return a.call(window,tr(String(s)))};window.confirm=function(s){return c.call(window,tr(String(s)))}})();
+/* ===== helpers: ids, targeted writes, cache, presence ===== */
+function hid(x){var s=JSON.stringify(x),h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'h'+(h>>>0).toString(36)}
+function fixIds(l){var seen={};l.forEach(function(x){if(!x.id){var b=hid(x),n=seen[b]=(seen[b]||0)+1;x.id=n>1?b+'_'+n:b}});return l}
+function KP(k){return '/ibibina/'+grp+'/'+k+'.json'}
+function cur(k){return k=='db'?db:k=='cfg'?cfg:k=='acts'?acts:k=='loans'?loans:k=='cmts'?cmts:k=='payouts'?payouts:archives}
+function setK(k,v){if(k=='db'){db=v||{};ensureOwners()}else if(k=='cfg')cfg=Object.assign({},DEF_CFG,v||{});else if(k=='acts')acts=v;else if(k=='loans')loans=v;else if(k=='cmts')cmts=v;else if(k=='payouts')payouts=v;else archives=v}
+function dbOut(){var o=Object.assign({},db);if(ADM!=gAdm)delete o[ADM];return o}
+function okLive(){live.innerText='🟢 Bihujwe neza'}
+function failLive(e){live.innerText=(e.status==401||e.status==403)?'🔴 Nta burenganzira ('+e.status+')':'🔴 Offline ('+e.message+')'}
+function addFn(it,front){return function(l){if(l.some(function(y){return y.id==it.id}))return l;if(front)l.unshift(it);else l.push(it);return l}}
+/* targeted write: fresh read of ONE sub-path, apply change, write ONLY that sub-path */
+async function wr(k,fn){if(!auth.currentUser||!me||!grp||switching)throw new Error('skip');if(ADMK[k]&&!adm)throw new Error('skip');var g=grp;
+var c=await api(KP(k));c=ARR[k]?fixIds(toArr(c)):(c||{});var nv=fn(c);if(nv===false||g!=grp)throw new Error('skip');
+if(k=='db'&&ADM!=gAdm)delete nv[ADM];await put(KP(k),nv);setK(k,nv);return nv}
+/* optimistic UI first, then targeted write; fn must be pure */
+async function mut(k,fn){var loc=ARR[k]?fixIds(cur(k).slice()):JSON.parse(JSON.stringify(cur(k)));var nv=fn(loc);if(nv===false)return false;setK(k,nv);draw();
+try{await wr(k,fn);okLive();cacheSave();draw();return true}catch(e){if(e.message!='skip')failLive(e);lastRaw='';pull();return false}}
+function cacheSave(){clearTimeout(cacheT);cacheT=setTimeout(function(){if(!me||!grp)return;try{localStorage.setItem('ib_cache_v1',JSON.stringify({grp:grp,me:me,gName:gName,gAdm:gAdm,t:Date.now(),d:{db:db,acts:acts,loans:loans,cmts:cmts,payouts:payouts,archives:archives,cfg:cfg}}))}catch(e){}},400)}
+function bootCache(p,c){try{var o=JSON.parse(localStorage.getItem('ib_cache_v1')||'null');if(!o||o.grp!=c||o.me!=p||!o.d)return false;
+grp=c;gName=o.gName||c;gAdm=o.gAdm||'';me=p;resetState();applyData(o.d);if(p!=ADM&&p!=gAdm&&!db[p]){me='';grp='';resetState();return false}
+adm=isAdm(p);sup=isOwn(p);setHeader();p1.style.display='none';p2.style.display='block';live.innerText='🟡 Iri guhuza...';fillSettings();tab(1);draw();startPresence();
+clearInterval(tm);tm=setInterval(pull,3500);pull();
+fetchIdx(c).then(function(gi){if(me!=p||grp!=c)return;if(!gi||gi.deleted===true)logout(gi?MSG_GDEL:MSG_NOGRP);else{gName=gi.name||c;gAdm=cln(gi.adminPhone||'');setHeader();draw()}}).catch(function(){});return true}catch(e){return false}}
+function isOn(k){return !!(pres[k]&&pres[k].online===true)}
+function onl(k){return isOn(k)?' <span class="onl">🟢 Online</span>':''}
+function schedDraw(){if(drT)return;drT=setTimeout(function(){drT=0;if(me)draw()},250)}
+function startPresence(){stopPresence();if(!me||!grp||!window.firebase||!firebase.database)return;
+try{var D=firebase.database(),ts=firebase.database.ServerValue.TIMESTAMP,r=D.ref('ibibina/'+grp+'/presence/'+me);presRef=r;connRef=D.ref('.info/connected');
+connH=connRef.on('value',function(s){if(s.val()===true){r.onDisconnect().set({online:false,lastSeen:ts}).then(function(){return r.set({online:true,lastSeen:ts})}).catch(function(){})}});
+presLis=D.ref('ibibina/'+grp+'/presence');presLis.on('value',function(s){pres=s.val()||{};schedDraw()},function(){})}catch(e){}}
+function stopPresence(){try{if(connRef&&connH)connRef.off('value',connH);if(presLis)presLis.off();if(presRef){presRef.onDisconnect().cancel();presRef.set({online:false,lastSeen:firebase.database.ServerValue.TIMESTAMP}).catch(function(){})}}catch(e){}presRef=connRef=connH=presLis=null;pres={}}
+function apBy(x){return x.approvedBy?'<br><small class="apb">'+(x.st=='Yanzwe'?'❌ Yanzwe na':'✅ Yemejwe na')+': '+esc(x.approvedBy)+'</small>':''}
+function ownLoan(x){return x.ph?x.ph==me:!!(db[me]&&x.n==db[me].n)}
+function canLoan(x){return adm||ownLoan(x)}
+function payNow(){var a=Math.floor(+amt.value);if(!(a>0)){alert('Andika amafaranga');return false}
+mut('acts',addFn({id:newId(),ph:me,n:db[me].n,a:a,st:'Itegereje',dt:new Date().toLocaleDateString(),ts:Date.now(),ym:ymTs(Date.now())},true));
+setTimeout(function(){amt.value='';updDial()},600);pok.style.display='block';setTimeout(function(){pok.style.display='none'},8000);return true}
+function reqLoan(){if(lid.value.trim().length!=16)return alert('ID ni imibare 16');if(+lamt.value<=0||!ldate.value)return alert('Uzuza byose');
+mut('loans',addFn({id:newId(),ph:me,n:db[me].n,nid:lid.value.trim(),a:+lamt.value,dt:ldate.value,st:'Itegereje',ts:Date.now()},true));lid.value=lamt.value=ldate.value=''}
+function loanSt(id,st){if(!adm)return;var nm=currentUser.name,ph=currentUser.ph;mut('loans',function(l){var x=l.find(function(y){return y.id==id});if(!x||x.st!='Itegereje')return false;x.st=st;x.approvedBy=nm;x.approvedByPhone=ph;return l})}
+async function delLoan(id){if(!adm)return;var x=loans.find(function(y){return y.id==id});if(!x)return;if(!confirm('Siba iyi nguzanyo?'))return;var snap=JSON.parse(JSON.stringify(x));
+var ok=await mut('loans',function(l){return l.filter(function(y){return y.id!=id})});if(ok)logDeletion('loan','/ibibina/'+grp+'/loans',snap,(snap.n||'')+' • '+(snap.dt||'')+' • '+(snap.st||''),snap.a)}
+function addPenalty(){if(!adm)return;var k=penSel.value,a=Math.floor(+penAmt.value);if(!k||!db[k])return alert('Hitamo umunyamuryango.');if(!(a>0))return alert('Andika amafaranga.');
+if(!confirm('Emeza ihazabu ya '+a.toLocaleString()+' RWF kuri '+db[k].n+'?'))return;
+mut('acts',addFn({id:newId(),ph:k,n:db[k].n,a:a,st:'Yemejwe',kind:'pen',note:penNote.value.trim(),dt:new Date().toLocaleDateString(),ts:Date.now(),ym:ymTs(Date.now()),tag:'⚠️ Ihazabu',approvedBy:currentUser.name,approvedByPhone:currentUser.ph},true));penAmt.value=penNote.value=''}
+/* ===== Super-Owner audit log ===== */
+async function logDeletion(type,path,deletedData,details,amount){try{await api('/super_audit_log.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({groupCode:grp,groupName:gName,type:type,path:path,deletedData:deletedData,details:details,amount:+amount||0,deletedBy:currentUser.name,deletedByPhone:currentUser.ph,dt:new Date().toLocaleString(),ts:Date.now()})})}catch(e){}}
+async function loadAudit(){if(me!=ADM)return;try{AUD=(await api('/super_audit_log.json'))||{};drawAudit()}catch(e){audBody.innerHTML='<tr><td colspan="5" style="text-align:center;color:#dc3545">'+esc(e.message)+'</td></tr>'}}
+function drawAudit(){var ks=Object.keys(AUD).sort(function(a,b){return ((AUD[b].ts||0)-(AUD[a].ts||0))||(a<b?1:-1)});audCnt.innerText=ks.length;var h='';
+ks.forEach(function(k){var e=AUD[k]||{};h+='<tr><td><small>'+esc(e.dt)+'</small></td><td><b>'+esc(e.groupCode)+'</b></td><td>'+esc(e.deletedBy)+'<br><small>'+esc(e.deletedByPhone)+'</small></td><td><small>'+esc(e.type)+'</small><br>'+esc(e.details)+'</td><td><b>'+(+e.amount||0).toLocaleString()+'</b><br>'+(e.restored?'<span class="okt">✅ Garuwe</span>':'<button class="sm grn" onclick="restoreDel(\''+esc(k)+'\')">♻️ Garura (Restore)</button>')+'</td></tr>'});
+audBody.innerHTML=h||'<tr><td colspan="5" style="text-align:center;color:#6b7785">Nta cyasibwe.</td></tr>';if(LANG=='en')i18nWalk(t6)}
+async function restoreDel(key){if(me!=ADM)return;var e=AUD[key];if(!e||e.restored||!e.deletedData)return;if(!confirm('Garura iki kintu?'))return;
+try{var p='/'+String(e.path).replace(/^\//,'').replace(/\.json$/,''),D=e.deletedData;
+if(e.type=='member'){await put(p+'.json',D)}
+else{var c=fixIds(toArr(await api(p+'.json')));if(!c.some(function(y){return y.id==D.id})){if(e.type=='chat')c.push(D);else c.unshift(D)}await put(p+'.json',c);
+if(e.type=='contribution'&&D.st=='Yemejwe'&&D.kind!='pen'&&D.ph){var g=p.split('/')[2],mem=await api('/ibibina/'+g+'/db/'+D.ph+'.json');if(mem)await put('/ibibina/'+g+'/db/'+D.ph+'/p.json',(+mem.p||0)+(+D.a||0))}}
+await api('/super_audit_log/'+key+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({restored:true,restoredAt:Date.now()})});
+AUD[key].restored=true;drawAudit();lastRaw='';pull()}catch(x){alert('Ntibishobotse kugarura: '+x.message)}}
+/* ===== Private monthly history (own data only) ===== */
+var MN={rw:['Mutarama','Gashyantare','Werurwe','Mata','Gicurasi','Kamena','Nyakanga','Kanama','Nzeri','Ukwakira','Ugushyingo','Ukuboza'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+function ymTs(t){var d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)}
+function ymOf(x){if(x.ym)return x.ym;if(/^\d{4}-\d{2}-\d{2}/.test(x.dt||''))return x.dt.slice(0,7);if(x.ts)return ymTs(x.ts);var t=Date.parse(x.dt);return isNaN(t)?'?':ymTs(t)}
+function mLbl(k){if(k=='?')return tr('Itazwi');var p=k.split('-');return MN[LANG][+p[1]-1]+' '+p[0]}
+function drawHist(){if(!me)return;var M={},C=0,P=0,R=0,L=0;
+function add(k,f,v){var o=M[k]||(M[k]={c:0,l:0,p:0,r:0});o[f]+=v}
+acts.forEach(function(x){if(x.ph!=me||actSt(x)!='Yemejwe')return;var a=+x.a||0;if(x.kind=='pen'){add(ymOf(x),'p',a);P+=a}else{add(ymOf(x),'c',a);C+=a}});
+var mine=loans.filter(ownLoan);mine.forEach(function(x){if(x.st=='Yemejwe'){var a=+x.a||0;add(ymOf(x),'l',a);L+=a}});
+payouts.forEach(function(x){if(x.toPhone&&x.toPhone==me){var a=+x.a||0;add(ymOf(x),'r',a);R+=a}});
+var tc=db[me]?(+db[me].p||0):C,net=tc-P-R;function f(v){return v?v.toLocaleString():'-'}
+hSum.innerHTML='<div class="stat"><span>Imisanzu yose</span><b>'+tc.toLocaleString()+' RWF</b></div><div class="stat"><span>Inguzanyo zemewe</span><b>'+L.toLocaleString()+' RWF</b></div><div class="stat"><span>Ihazabu zose</span><b>'+P.toLocaleString()+' RWF</b></div><div class="stat"><span>Yahawe (Kurya/Kugabana)</span><b>'+R.toLocaleString()+' RWF</b></div><div class="stat"><span>Asigaye (Net)</span><b>'+net.toLocaleString()+' RWF</b></div>';
+var ks=Object.keys(M).sort().reverse();if(ks.indexOf('?')>-1){ks.splice(ks.indexOf('?'),1);ks.push('?')}
+hTbl.innerHTML=ks.map(function(k){var o=M[k];return '<tr><td>'+esc(mLbl(k))+'</td><td>'+f(o.c)+'</td><td>'+f(o.l)+'</td><td>'+f(o.p)+'</td><td>'+f(o.r)+'</td></tr>'}).join('')||'<tr><td colspan="5" style="text-align:center;color:#6b7785">Nta mateka.</td></tr>';
+hLoan.innerHTML=mine.map(function(x){var pcl=x.st=='Yemejwe'?'ok':(x.st=='Yanzwe'?'no':'pend');return '<tr><td><small>'+esc(x.dt)+'</small></td><td><span class="pill '+pcl+'">'+esc(x.st)+'</span>'+apBy(x)+'</td><td><b>'+(+x.a||0).toLocaleString()+'</b></td></tr>'}).join('')||'<tr><td colspan="3" style="text-align:center;color:#6b7785">Nta nguzanyo.</td></tr>';
+if(LANG=='en')i18nWalk(t8)}
+
 function maskNid(n){n=String(n==null?'':n);return n.length>8?n.slice(0,4)+'*'.repeat(n.length-8)+n.slice(-4):n}
 function togNid(key){if(!adm)return;if(showN[key]){delete showN[key]}else{showN[key]=1;setTimeout(function(){if(showN[key]){delete showN[key];if(me)draw()}},30000)}draw()}
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function cut(t,n){t=String(t||'');return t.length>n?t.slice(0,n)+'…':t}
 function findBy(list,id,i){return id?list.find(function(a){return a.id==id}):list[i]}
-function delAct(id,i){if(!adm)return;var x=findBy(acts,id,i);if(!x)return;if(!confirm('Urashaka gusiba uyu musanzu?'))return;
-if(actSt(x)=='Yemejwe'){var k=(x.ph&&db[x.ph])?x.ph:null;if(!k){var m=Object.keys(db).filter(function(q){return db[q].n==x.n});if(m.length==1)k=m[0]}
-if(k)db[k].p=Math.max(0,(+db[k].p||0)-(+x.a||0))}
-acts=acts.filter(function(y){return y!==x});push()}
-function delMsg(id,i){var x=findBy(cmts,id,i);if(!x||x.ph!=me)return;if(!confirm('Urashaka gusiba ubu butumwa?'))return;cmts=cmts.filter(function(y){return y!==x});push()}
+async function delAct(id,i){if(!adm)return;fixIds(acts);var x=findBy(acts,id,i);if(!x)return;if(!confirm('Urashaka gusiba uyu musanzu?'))return;var snap=JSON.parse(JSON.stringify(x)),wasAp=actSt(x)=='Yemejwe'&&x.kind!='pen',k=null;
+if(wasAp){k=(x.ph&&db[x.ph])?x.ph:null;if(!k){var m=Object.keys(db).filter(function(q){return db[q].n==x.n});if(m.length==1)k=m[0]}}
+var ok=await mut('acts',function(l){return l.filter(function(y){return y.id!=snap.id})});
+if(ok&&k)await mut('db',function(d){if(d[k])d[k].p=Math.max(0,(+d[k].p||0)-(+snap.a||0));return d});
+if(ok)logDeletion(snap.kind=='pen'?'penalty':'contribution','/ibibina/'+grp+'/acts',snap,(snap.n||'')+' • '+(snap.dt||''),snap.a)}
+async function delMsg(id,i){var x=findBy(cmts,id,i);if(!x||x.ph!=me)return;if(!confirm('Urashaka gusiba ubu butumwa?'))return;var snap=JSON.parse(JSON.stringify(x));
+var ok=await mut('cmts',function(l){return l.filter(function(y){return y.id!=snap.id})});
+if(ok&&adm)logDeletion('chat','/ibibina/'+grp+'/cmts',snap,(snap.n||'')+': '+cut(snap.t,80),0)}
 function repTo(id,i){var x=findBy(cmts,id,i);if(!x)return;replyTo={n:x.n,t:cut(x.t,100)};rtxt.innerHTML='↩️ Urasubiza <b>'+esc(x.n)+'</b>: "'+esc(cut(x.t,60))+'"';rbar.style.display='flex';ctxt.focus()}
 function cancelRep(){replyTo=null;rbar.style.display='none'}
-function sendMsg(){var t=ctxt.value.trim();if(!t||!me)return;var m={id:newId(),ph:me,n:db[me].n,t:t,hr:new Date().toTimeString().slice(0,5)};if(replyTo)m.rep=replyTo;cmts.push(m);ctxt.value='';cancelRep();push();clist.scrollTop=clist.scrollHeight}
+function sendMsg(){var t=ctxt.value.trim();if(!t||!me)return;var m={id:newId(),ph:me,n:db[me].n,t:t,hr:new Date().toTimeString().slice(0,5)};if(replyTo)m.rep=replyTo;mut('cmts',addFn(m,false));ctxt.value='';cancelRep();clist.scrollTop=clist.scrollHeight}
 function manualPay(){if(!adm)return;var k=mSel.value,a=Math.floor(+mAmt.value);if(!k||!db[k])return alert('Hitamo umunyamuryango.');if(!(a>0))return alert('Andika amafaranga.');
 if(!confirm('Emeza '+a.toLocaleString()+' RWF kuri '+db[k].n+'?'))return;
-db[k].p=(+db[k].p||0)+a;acts.unshift({id:newId(),ph:k,n:db[k].n,a:a,st:'Yemejwe',dt:new Date().toLocaleDateString(),tag:'📱 Button Phone'});
-mAmt.value='';mOk.style.display='block';setTimeout(function(){mOk.style.display='none'},4000);push()}
+var it={id:newId(),ph:k,n:db[k].n,a:a,st:'Yemejwe',dt:new Date().toLocaleDateString(),ts:Date.now(),ym:ymTs(Date.now()),tag:'📱 Button Phone',approvedBy:currentUser.name,approvedByPhone:currentUser.ph};
+mut('acts',addFn(it,true)).then(function(ok){if(ok)mut('db',function(d){if(d[k])d[k].p=(+d[k].p||0)+a;return d})});
+mAmt.value='';mOk.style.display='block';setTimeout(function(){mOk.style.display='none'},4000)}
 function actSt(x){return x.st||'Yemejwe'}
-function appr(id){if(!adm)return;var x=acts.find(function(a){return a.id==id});if(!x||actSt(x)!='Itegereje')return;if(!db[x.ph])return alert('Uyu munyamuryango ntakiri mu kibina.');db[x.ph].p=(+db[x.ph].p||0)+(+x.a||0);x.st='Yemejwe';push()}
-function rejp(id){if(!adm)return;var x=acts.find(function(a){return a.id==id});if(!x||actSt(x)!='Itegereje')return;if(confirm('Hagarika uyu musanzu? (Nta MoMo yinjiye)')){acts=acts.filter(function(a){return a.id!=id});push()}}
+async function appr(id){if(!adm)return;var x=acts.find(function(a){return a.id==id});if(!x||actSt(x)!='Itegereje')return;if(!db[x.ph])return alert('Uyu munyamuryango ntakiri mu kibina.');var nm=currentUser.name,ph=currentUser.ph,k=x.ph,am=+x.a||0;
+var ok=await mut('acts',function(l){var y=l.find(function(a){return a.id==id});if(!y||actSt(y)!='Itegereje')return false;y.st='Yemejwe';y.approvedBy=nm;y.approvedByPhone=ph;return l});
+if(ok)await mut('db',function(d){if(d[k])d[k].p=(+d[k].p||0)+am;return d})}
+async function rejp(id){if(!adm)return;var x=acts.find(function(a){return a.id==id});if(!x||actSt(x)!='Itegereje')return;if(confirm('Hagarika uyu musanzu? (Nta MoMo yinjiye)')){var snap=JSON.parse(JSON.stringify(x));
+var ok=await mut('acts',function(l){return l.filter(function(a){return a.id!=id})});if(ok)logDeletion('contribution','/ibibina/'+grp+'/acts',snap,(snap.n||'')+' • '+(snap.dt||'')+' (Hagaritswe)',snap.a)}}
 function fillSettings(){sMomo.value=cfg.momo||gAdm||ADM;sMomoN.value=cfg.momoName||'';sbo.checked=!!cfg.bankOn;sbf.style.display=cfg.bankOn?'block':'none';sbn.value=cfg.bankName||'';sba.value=cfg.bankAcc||'';sban.value=cfg.bankAccName||''}
-function saveCfg(){if(!isOwn(me))return;var m=cln(sMomo.value)||gAdm||ADM;if(m.length<10)return alert('Nimero ya MoMo ntiyuzuye');if(sbo.checked&&(!sbn.value.trim()||!sba.value.trim()))return alert('Uzuza Izina rya Banki na Nimero ya Konti');cfg={momo:m,momoName:sMomoN.value.trim(),bankOn:sbo.checked,bankName:sbn.value.trim(),bankAcc:sba.value.trim(),bankAccName:sban.value.trim()};fillSettings();cfgOk.style.display='block';setTimeout(()=>cfgOk.style.display='none',4000);push()}
-function setAdmin(k,v){if(!isOwn(me)||isOwn(k)||!db[k])return;if(v)db[k].isAdmin=true;else delete db[k].isAdmin;push()}
-function delMem(k){if(!adm||isOwn(k)||!db[k])return;if(db[k].isAdmin&&!isOwn(me))return alert('Nyiri urubuga ni we wenyine ushobora gukura Admin.');if(confirm('Kura?')){delete db[k];push()}}
-function addMem(){var p=cln(np.value);if(!nn.value.trim()||p.length<10)return alert('Uzuza neza');if(isOwn(p))return alert('Iyi nimero ni iya Nyiri urubuga.');var o=db[p];db[p]={n:nn.value.trim(),p:o?o.p:0};if(o&&o.isAdmin)db[p].isAdmin=true;nn.value=np.value='';push()}
-function addBulk(){bl.value.split('\n').forEach(l=>{var a=l.split(',');if(a.length>=2){var p=cln(a[1]),n=a[0].trim();if(n&&p.length>=10&&!isOwn(p)){var o=db[p];db[p]={n:n,p:o?o.p:0};if(o&&o.isAdmin)db[p].isAdmin=true}}});bl.value='';push()}
-function setMode(m){mode=m;mIn.className=m=='in'?'act':'';mAct.className=m=='act'?'act':'';pw2.style.display=m=='act'?'block':'none';hint.style.display=m=='act'?'block':'none';goBtn.innerText=m=='act'?'Emeza Konti':'Injira mu Kibina';pw.autocomplete=m=='act'?'new-password':'current-password';err.innerText=''}
+function saveCfg(){if(!isOwn(me))return;var m=cln(sMomo.value)||gAdm||ADM;if(m.length<10)return alert('Nimero ya MoMo ntiyuzuye');if(sbo.checked&&(!sbn.value.trim()||!sba.value.trim()))return alert('Uzuza Izina rya Banki na Nimero ya Konti');var nc={momo:m,momoName:sMomoN.value.trim(),bankOn:sbo.checked,bankName:sbn.value.trim(),bankAcc:sba.value.trim(),bankAccName:sban.value.trim()};fillSettings();cfgOk.style.display='block';setTimeout(function(){cfgOk.style.display='none'},4000);mut('cfg',function(){return nc})}
+function setAdmin(k,v){if(!isOwn(me)||isOwn(k)||!db[k])return;mut('db',function(d){if(!d[k])return false;if(v)d[k].isAdmin=true;else delete d[k].isAdmin;return d})}
+async function delMem(k){if(!adm||isOwn(k)||!db[k])return;if(db[k].isAdmin&&!isOwn(me))return alert('Nyiri urubuga ni we wenyine ushobora gukura Admin.');if(confirm('Kura?')){var snap=JSON.parse(JSON.stringify(db[k]));
+var ok=await mut('db',function(d){delete d[k];return d});if(ok)logDeletion('member','/ibibina/'+grp+'/db/'+k,snap,(snap.n||'')+' ('+k+')',snap.p||0)}}
+function addMem(){var p=cln(np.value),n=nn.value.trim();if(!n||p.length<10)return alert('Uzuza neza');if(isOwn(p))return alert('Iyi nimero ni iya Nyiri urubuga.');nn.value=np.value='';mut('db',function(d){var o=d[p];d[p]={n:n,p:o?o.p:0};if(o&&o.isAdmin)d[p].isAdmin=true;return d})}
+function addBulk(){var L=[];bl.value.split('\n').forEach(function(l){var a=l.split(',');if(a.length>=2){var p=cln(a[1]),n=a[0].trim();if(n&&p.length>=10&&!isOwn(p))L.push([p,n])}});bl.value='';if(!L.length)return;mut('db',function(d){L.forEach(function(e){var o=d[e[0]];d[e[0]]={n:e[1],p:o?o.p:0};if(o&&o.isAdmin)d[e[0]].isAdmin=true});return d})}
+function setMode(m){mode=m;mIn.className=m=='in'?'act':'';mAct.className=m=='act'?'act':'';pw2.style.display=m=='act'?'block':'none';hint.style.display=m=='act'?'block':'none';goBtn.innerText=m=='act'?'Emeza Konti':'Injira mu Kibina';pw.autocomplete=m=='act'?'new-password':'current-password';err.innerText='';if(LANG=='en')i18nWalk(p1)}
 function authMsg(e){var c=e&&e.code||'';
 if(c=='auth/email-already-in-use')return 'Iyi konti isanzwe yemejwe. Hitamo "Injira".';
 if(c=='auth/invalid-credential'||c=='auth/wrong-password'||c=='auth/user-not-found'||c=='auth/invalid-login-credentials')return 'Nimero cyangwa password si byo. Niba ari ubwa mbere, hitamo "Emeza Konti".';
@@ -424,8 +561,8 @@ function put(path,obj){return api(path,{method:'PUT',headers:{'Content-Type':'ap
 function fetchDb(){return api(GP())}
 function fetchIdx(c){return api('/groups_index/'+c+'.json')}
 function toArr(x){return Array.isArray(x)?x.filter(Boolean):(x&&typeof x=='object'?Object.keys(x).map(function(k){return x[k]}).filter(Boolean):[])}
-function applyData(d){d=d||{};db=d.db||{};acts=d.acts||[];loans=d.loans||[];cmts=d.cmts||[];payouts=toArr(d.payouts);archives=toArr(d.archives);cfg=Object.assign({},DEF_CFG,d.cfg||{});ensureOwners()}
-function resetState(){db={};acts=[];loans=[];cmts=[];payouts=[];archives=[];openArc={};cfg=Object.assign({},DEF_CFG)}
+function applyData(d){d=d||{};db=d.db||{};acts=fixIds(toArr(d.acts));loans=fixIds(toArr(d.loans));cmts=fixIds(toArr(d.cmts));payouts=fixIds(toArr(d.payouts));archives=fixIds(toArr(d.archives));cfg=Object.assign({},DEF_CFG,d.cfg||{});ensureOwners()}
+function resetState(){db={};acts=[];loans=[];cmts=[];payouts=[];archives=[];openArc={};lastRaw='';cfg=Object.assign({},DEF_CFG)}
 async function dropUser(isNew){try{if(isNew&&auth.currentUser)await auth.currentUser.delete();else await auth.signOut()}catch(x){try{await auth.signOut()}catch(y){}}}
 async function submitAuth(){
 if(busy)return;
@@ -457,16 +594,16 @@ grp=code;gName=gi.name||code;gAdm=ga;me=p;resetState();applyData(d);
 adm=isAdm(p);sup=isOwn(p);
 try{sessionStorage.setItem('grp',grp)}catch(x){}
 setHeader();p1.style.display='none';p2.style.display='block';err.innerText='';pw.value=pw2.value='';
-fillSettings();tab(1);if(p==ga)push();else draw();
+fillSettings();tab(1);if(p==ga&&adm)push(['db']);else draw();startPresence();cacheSave();
 clearInterval(tm);tm=setInterval(pull,3500);return true}
 function logout(msg){
-clearInterval(tm);me='';adm=false;sup=false;resetState();grp='';gName='';gAdm='';GROUPS={};switching=false;replyTo=null;showN={};rbar.style.display='none';
+clearInterval(tm);stopPresence();try{localStorage.removeItem('ib_cache_v1')}catch(x){}me='';adm=false;sup=false;resetState();grp='';gName='';gAdm='';GROUPS={};switching=false;replyTo=null;showN={};rbar.style.display='none';
 try{sessionStorage.removeItem('grp')}catch(x){}
 auth.signOut().catch(function(){});
 ['sumTbl','memTbl','actTbl','loanTbl','clist','admTbl','payBox','bankLine','selAdm','gTbl','gBin','payTbl','arcList','yTot'].forEach(function(i){document.getElementById(i).innerHTML=''});
 bal.innerText='0 RWF';ltot.innerText='Inguzanyo: 0 RWF';momoLine.innerText="MoMo y'Ikibina";mCnt.innerText='0';gTitle.innerText='Desi-ikibina';gCode.innerText='';document.title='Desi-ikibina';
 mSel.innerHTML='';mSel.dataset.h='';mAmt.value='';gBinCnt.innerText='0';pSel.innerHTML='';pSel.dataset.h='';pAmt.value=pNote.value='';aLbl.value='';aReset.checked=false;aYear.innerHTML='';aYear.dataset.h='';yFilt.innerHTML='';yFilt.dataset.h='';ptot.innerText='Yasohotse / Yagabanywe: 0 RWF';
-fillSettings();p2.style.display='none';p1.style.display='block';ph.value=pw.value=pw2.value=amt.value='';gc.value='DESI';tab(1);setMode('in');err.innerText=typeof msg=='string'?msg:''}
+fillSettings();p2.style.display='none';p1.style.display='block';ph.value=pw.value=pw2.value=amt.value='';gc.value='DESI';tab(1);setMode('in');err.innerText=typeof msg=='string'?msg:'';if(LANG=='en')i18nWalk(document.body)}
 async function switchGroup(c){
 if(me!=ADM||switching||c==grp)return;
 switching=true;clearInterval(tm);
@@ -475,7 +612,7 @@ var gi=await fetchIdx(c);if(!gi&&c=='DESI')gi={name:'Desi-ikibina',adminPhone:AD
 var d=await api('/ibibina/'+c+'.json');
 grp=c;gName=gi.name||c;gAdm=cln(gi.adminPhone||'');resetState();applyData(d);replyTo=null;showN={};rbar.style.display='none';
 try{sessionStorage.setItem('grp',grp)}catch(x){}
-setHeader();fillSettings();draw();drawGroups();tab(1)
+setHeader();fillSettings();draw();drawGroups();tab(1);stopPresence();startPresence()
 }catch(e){alert('Ntibishobotse gufungura ikibina: '+e.message)}
 finally{switching=false;clearInterval(tm);tm=setInterval(pull,3500)}}
 async function loadGroups(){if(me!=ADM)return;try{GROUPS=(await api('/groups_index.json'))||{};drawGroups()}catch(e){gMsg.style.color='#dc3545';gMsg.innerText='Ntibishobotse gusoma urutonde ('+e.message+')'}}
@@ -530,18 +667,18 @@ var av=availBal();if(a>av)return alert("Amafaranga ari mu kibina ni "+av.toLocal
 var all=v=='*';if(!all&&!db[v])return alert('Uyu munyamuryango ntakiri mu kibina.');
 var nm=all?'Bagabanye Bose':db[v].n;
 if(!confirm('Emeza gutanga '+a.toLocaleString()+' RWF kuri '+nm+'?'))return;
-payouts.unshift({id:newId(),to:nm,toPhone:all?'':v,a:a,note:pNote.value.trim(),dt:new Date().toLocaleDateString()});
-pAmt.value=pNote.value='';pOk.style.display='block';setTimeout(function(){pOk.style.display='none'},4000);push()}
-function delPayout(id){if(!adm)return;var x=payouts.find(function(y){return y.id==id});if(!x)return;
-if(!confirm('Urashaka gusiba iyi nyandiko ('+(+x.a||0).toLocaleString()+' RWF kuri '+x.to+')? Amafaranga azasubira mu kibina.'))return;
-payouts=payouts.filter(function(y){return y!==x});push()}
+mut('payouts',addFn({id:newId(),to:nm,toPhone:all?'':v,a:a,note:pNote.value.trim(),dt:new Date().toLocaleDateString(),ts:Date.now(),ym:ymTs(Date.now()),approvedBy:currentUser.name,approvedByPhone:currentUser.ph},true));
+pAmt.value=pNote.value='';pOk.style.display='block';setTimeout(function(){pOk.style.display='none'},4000)}
+async function delPayout(id){if(!adm)return;var x=payouts.find(function(y){return y.id==id});if(!x)return;
+if(!confirm('Urashaka gusiba iyi nyandiko ('+(+x.a||0).toLocaleString()+' RWF kuri '+x.to+')? Amafaranga azasubira mu kibina.'))return;var snap=JSON.parse(JSON.stringify(x));
+var ok=await mut('payouts',function(l){return l.filter(function(y){return y.id!=id})});if(ok)logDeletion('payout','/ibibina/'+grp+'/payouts',snap,(snap.to||'')+(snap.note?' • '+snap.note:'')+' • '+(snap.dt||''),snap.a)}
 function drawPay(){var paid=paidTot(),av=totP()-paid;
 ptot.innerText='Yasohotse / Yagabanywe: '+paid.toLocaleString()+' RWF';
 pAvail.innerText='Yihari mu kibina: '+av.toLocaleString()+' RWF';
 var po='<option value="*">Bagabanye Bose</option>'+memList().map(function(x){var got=payouts.some(function(p){return p.toPhone&&p.toPhone==x[1]});return '<option value="'+esc(x[1])+'">'+esc(x[0])+' ('+esc(x[1])+')'+(got?' ✅ Yariye':'')+'</option>'}).join('');
 if(pSel.dataset.h!==po){var pv=pSel.value;pSel.innerHTML=po;pSel.dataset.h=po;if(pv)pSel.value=pv}
 var h='';payouts.forEach(function(x){
-h+='<tr><td><small>'+esc(x.dt)+'</small></td><td><b>'+esc(x.to)+'</b></td><td><b>'+(+x.a||0).toLocaleString()+'</b></td><td>'+(x.note?esc(x.note):'<small>-</small>')+(adm?'<br><button class="sm red" title="Siba" onclick="delPayout(\''+esc(x.id)+'\')">🗑️</button>':'')+'</td></tr>'});
+h+='<tr><td><small>'+esc(x.dt)+'</small></td><td><b>'+esc(x.to)+'</b>'+apBy(x)+'</td><td><b>'+(+x.a||0).toLocaleString()+'</b></td><td>'+(x.note?esc(x.note):'<small>-</small>')+(adm?'<br><button class="sm red" title="Siba" onclick="delPayout(\''+esc(x.id)+'\')">🗑️</button>':'')+'</td></tr>'});
 payTbl.innerHTML=h||'<tr><td colspan="4" style="text-align:center;color:#6b7785">Nta wari wafata amafaranga.</td></tr>'}
 
 /* ===== Archive & Reports ===== */
@@ -553,18 +690,19 @@ if(!yr)return alert('Hitamo umwaka.');
 var mem=[],col=0;
 for(var k in db){if(k==ADM&&gAdm!=ADM)continue;var p=+db[k].p||0;col+=p;mem.push({k:k,n:String(db[k].n||''),p:p})}
 mem.sort(function(a,b){return a.n.localeCompare(b.n)});
-var pay=payouts.map(function(x){return {id:x.id,to:x.to,toPhone:x.toPhone||'',a:+x.a||0,note:x.note||'',dt:x.dt||''}}),paid=paidTot();
+var pay=payouts.map(function(x){return {id:x.id,to:x.to,toPhone:x.toPhone||'',a:+x.a||0,note:x.note||'',dt:x.dt||'',approvedBy:x.approvedBy||''}}),paid=paidTot();
 if(col==0&&!pay.length)return alert('Nta misanzu cyangwa ibyatanzwe byo kubika.');
 var rs=aReset.checked,pend=acts.filter(function(x){return actSt(x)=='Itegereje'}).length;
 var msg=rs?('Bika raporo '+lb+' ('+yr+') hanyuma USOZE ICYICIRO?\n\nImisanzu ya bose izasubizwa kuri 0 RWF, urutonde rw\'imisanzu n\'abamaze kurya bizasibwa. Amateka yose azaguma mu 📁 Raporo.'+(pend?'\n\n⚠️ Hari imisanzu '+pend+' itarememezwa izasibwa. Banza uyemeze niba ari ngombwa.':'')):('Bika raporo '+lb+' ('+yr+') mu bubiko?');
 if(!confirm(msg))return;
-archives.unshift({id:newId(),label:lb,year:yr,dt:new Date().toLocaleDateString(),ts:Date.now(),col:col,paid:paid,bal:col-paid,reset:!!rs,by:db[me]?db[me].n:me,mem:mem,pay:pay});
-if(rs){Object.keys(db).forEach(function(k){db[k].p=0});acts=[];payouts=[]}
-aLbl.value='';aReset.checked=false;aOk.style.display='block';setTimeout(function(){aOk.style.display='none'},4000);push()}
+var rec={id:newId(),label:lb,year:yr,dt:new Date().toLocaleDateString(),ts:Date.now(),col:col,paid:paid,bal:col-paid,reset:!!rs,by:db[me]?db[me].n:me,approvedBy:currentUser.name,approvedByPhone:currentUser.ph,mem:mem,pay:pay};
+mut('archives',addFn(rec,true)).then(async function(ok){if(!ok||!rs)return;
+await mut('db',function(d){Object.keys(d).forEach(function(k){d[k].p=0});return d});await mut('acts',function(){return []});await mut('payouts',function(){return []})});
+aLbl.value='';aReset.checked=false;aOk.style.display='block';setTimeout(function(){aOk.style.display='none'},4000)}
 function togArc(id){openArc[id]=!openArc[id];drawArc()}
-function delArc(id){if(!adm)return;var x=archives.find(function(y){return y.id==id});if(!x)return;
-if(!confirm('Siba raporo '+x.label+' ('+x.year+') burundu? Ntibishobora kugarurwa.'))return;
-archives=archives.filter(function(y){return y!==x});delete openArc[id];push()}
+async function delArc(id){if(!adm)return;var x=archives.find(function(y){return y.id==id});if(!x)return;
+if(!confirm('Siba raporo '+x.label+' ('+x.year+') burundu? Ntibishobora kugarurwa.'))return;var snap=JSON.parse(JSON.stringify(x));
+var ok=await mut('archives',function(l){return l.filter(function(y){return y.id!=id})});delete openArc[id];if(ok)logDeletion('archive','/ibibina/'+grp+'/archives',snap,snap.label+' ('+snap.year+')',snap.col)}
 function drawArc(){
 var ys={};archives.forEach(function(x){if(x.year)ys[x.year]=1});var cy=new Date().getFullYear();
 var withA=Object.keys(ys).map(Number).sort(function(a,b){return b-a});
@@ -590,48 +728,61 @@ h+='</div>'});
 arcList.innerHTML=h||'<div class="sub" style="text-align:center">Nta raporo irabikwa.</div>'}
 function draw(){
 adm=isAdm(me);sup=isOwn(me);
-admBox.style.display=adm?'block':'none';manBox.style.display=adm?'block':'none';payAdm.style.display=adm?'block':'none';arcAdm.style.display=adm?'block':'none';b5.style.display=sup?'block':'none';b6.style.display=me==ADM?'block':'none';
+admBox.style.display=adm?'block':'none';manBox.style.display=adm?'block':'none';payAdm.style.display=adm?'block':'none';arcAdm.style.display=adm?'block':'none';penAdm.style.display=adm?'block':'none';b5.style.display=sup?'block':'none';b6.style.display=me==ADM?'block':'none';
 if(!sup&&t5.style.display=='block')tab(1);if(me!=ADM&&t6.style.display=='block')tab(1);
-roleTag.innerText=sup?'👑 Nyiri urubuga':(adm?'🛡️ Admin':'');
+var rt=sup?'👑 Nyiri urubuga':(adm?'🛡️ Admin':'');if(roleTag._t!==rt){roleTag._t=rt;roleTag.innerText=rt}
 var tot=0,lt=0,s='',m='',c=0,ao='',al='',mArr=[];
 var sv=selAdm.value;
 for(var k in db){c++;var d=db[k];tot+=(+d.p||0);if(!(k==ADM&&gAdm!=ADM))mArr.push([String(d.n||''),k]);
-s+='<tr><td>'+esc(d.n)+'</td><td><b>'+(+d.p||0).toLocaleString()+' RWF</b></td></tr>';
+s+='<tr><td>'+esc(d.n)+onl(k)+'</td><td><b>'+(+d.p||0).toLocaleString()+' RWF</b></td></tr>';
 var tag=isOwn(k)?' 👑':(d.isAdmin?' 🛡️':'');
-m+='<tr><td>'+esc(d.n)+tag+'</td><td>'+esc(k)+'</td><td>'+(adm&&!isOwn(k)&&(sup||!d.isAdmin)?'<button class="red" onclick="delMem(\''+k+'\')">X</button>':'-')+'</td></tr>';
+m+='<tr><td>'+esc(d.n)+tag+onl(k)+'</td><td>'+esc(k)+'</td><td>'+(adm&&!isOwn(k)&&(sup||!d.isAdmin)?'<button class="red" onclick="delMem(\''+k+'\')">X</button>':'-')+'</td></tr>';
 if(!isOwn(k)&&!d.isAdmin)ao+='<option value="'+esc(k)+'">'+esc(d.n)+' ('+esc(k)+')</option>';
 if(isOwn(k)||d.isAdmin)al+='<tr><td>'+esc(d.n)+(isOwn(k)?' 👑':' 🛡️')+'</td><td>'+esc(k)+'</td><td>'+(isOwn(k)?'<small>Nyiri</small>':'<button class="red" onclick="if(confirm(\'Kuraho uburenganzira bwa Admin?\'))setAdmin(\''+k+'\',false)">Kuraho</button>')+'</td></tr>'}
 sumTbl.innerHTML=s;memTbl.innerHTML=m;mCnt.innerText=c;bal.innerText=(tot-paidTot()).toLocaleString()+' RWF';
-selAdm.innerHTML=ao||'<option value="">Nta munyamuryango wo kuzamura</option>';if(sv&&db[sv]&&!db[sv].isAdmin)selAdm.value=sv;
+var aoh=ao||'<option value="">Nta munyamuryango wo kuzamura</option>';if(selAdm.dataset.h!==aoh){selAdm.innerHTML=aoh;selAdm.dataset.h=aoh;if(sv&&db[sv]&&!db[sv].isAdmin)selAdm.value=sv}
 admTbl.innerHTML=al;
-mArr.sort(function(a,b){return a[0].localeCompare(b[0])});var mo=mArr.map(function(x){return '<option value="'+esc(x[1])+'">'+esc(x[0])+' ('+esc(x[1])+')</option>'}).join('');if(mSel.dataset.h!==mo){var mv=mSel.value;mSel.innerHTML=mo;mSel.dataset.h=mo;if(mv)mSel.value=mv}
+mArr.sort(function(a,b){return a[0].localeCompare(b[0])});var mo=mArr.map(function(x){return '<option value="'+esc(x[1])+'">'+esc(x[0])+' ('+esc(x[1])+')</option>'}).join('');
+if(mSel.dataset.h!==mo){var mv=mSel.value;mSel.innerHTML=mo;mSel.dataset.h=mo;if(mv)mSel.value=mv}
+if(penSel.dataset.h!==mo){var pv=penSel.value;penSel.innerHTML=mo;penSel.dataset.h=mo;if(pv)penSel.value=pv}
 var mn=momo(),nm=cfg.momoName?' • '+esc(cfg.momoName):'';
 momoLine.innerHTML='MoMo y\'Ikibina: '+fmt(mn)+nm;
 var bk=(cfg.bankOn&&cfg.bankAcc)?'🏦 <b>Banki:</b> '+esc(cfg.bankName)+'<br>Konti: <b>'+esc(cfg.bankAcc)+'</b>'+(cfg.bankAccName?'<br>Izina: '+esc(cfg.bankAccName):''):'';
 bankLine.innerHTML=bk;bankLine.style.display=bk?'block':'none';
 payBox.innerHTML='📱 <b>MoMo:</b> '+fmt(mn)+nm+(bk?'<div class="bank">'+bk+'</div>':'');
 updDial();
-var ac='',seen=0;acts.forEach((x,i)=>{var pend=actSt(x)=='Itegereje';if(!pend&&seen++>=15)return;
+var ac='',seen=0;acts.forEach(function(x,i){if(x.kind=='pen')return;var pend=actSt(x)=='Itegereje';if(!pend&&seen++>=15)return;
 var arg="'"+esc(x.id||'')+"',"+i;
-var st=pend?'<span class="badge">⏳ Itegereje</span>':'<span class="okt">✅ Yemejwe</span>';
+var st=pend?'<span class="badge">⏳ Itegereje</span>':'<span class="okt">✅ Yemejwe</span>'+apBy(x);
 var bt='';if(adm){if(pend&&x.id)bt+='<button class="sm grn" onclick="appr(\''+esc(x.id)+'\')">✅ Emeza</button> <button class="sm red" onclick="rejp(\''+esc(x.id)+'\')">❌ Hagarika</button> ';bt+='<button class="sm red" title="Siba" onclick="delAct('+arg+')">🗑️</button>'}
 ac+='<tr><td>'+esc(x.n)+(x.dt?'<br><small>'+esc(x.dt)+'</small>':'')+(x.tag?'<br><span class="tag">'+esc(x.tag)+'</span>':'')+'</td><td>'+(+x.a).toLocaleString()+'</td><td>'+st+(bt?'<br>'+bt:'')+'</td></tr>'});actTbl.innerHTML=ac;
-var ln='';loans.forEach((x,i)=>{if(x.st=='Yemejwe')lt+=(+x.a||0);
-var key=x.id||('i'+i),shown=!!(adm&&showN[key]),pcl=x.st=='Yemejwe'?'ok':(x.st=='Yanzwe'?'no':'pend');
-ln+='<tr><td><b>'+esc(x.n)+'</b><br><span class="pill '+pcl+'">'+esc(x.st)+'</span></td><td><small><span class="nid">'+esc(shown?x.nid:maskNid(x.nid))+'</span>'+(adm?'<button type="button" class="eye'+(shown?' on':'')+'" title="Erekana/Hisha ID" onclick="togNid(\''+esc(key)+'\')">👁️</button>':'')+'<br>'+esc(x.dt)+'</small></td><td><b>'+(+x.a).toLocaleString()+'</b>'+(adm&&x.st=='Itegereje'?'<br><button class="sm grn" onclick="loans['+i+'].st=\'Yemejwe\';push()">✓</button> <button class="sm red" onclick="loans['+i+'].st=\'Yanzwe\';push()">✕</button>':'')+'</td></tr>'});
-loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+lt.toLocaleString()+' RWF';
+var ln='';loans.forEach(function(x,i){if(x.st=='Yemejwe')lt+=(+x.a||0);
+var key=x.id||('i'+i),shown=!!(adm&&showN[key]),pcl=x.st=='Yemejwe'?'ok':(x.st=='Yanzwe'?'no':'pend'),vis=canLoan(x),lid_=esc(x.id||'');
+ln+='<tr><td><b>'+esc(x.n)+'</b><br><span class="pill '+pcl+'">'+esc(x.st)+'</span>'+apBy(x)+'</td><td><small><span class="nid">'+esc(shown?x.nid:maskNid(x.nid))+'</span>'+(adm?'<button type="button" class="eye'+(shown?' on':'')+'" title="Erekana/Hisha ID" onclick="togNid(\''+esc(key)+'\')">👁️</button>':'')+'<br>'+esc(x.dt)+'</small></td><td><b>'+(vis?(+x.a).toLocaleString():'🔒 *** FRW')+'</b>'+(adm?'<br>'+(x.st=='Itegereje'?'<button class="sm grn" onclick="loanSt(\''+lid_+'\',\'Yemejwe\')">✓</button> <button class="sm red" onclick="loanSt(\''+lid_+'\',\'Yanzwe\')">✕</button> ':'')+'<button class="sm red" title="Siba" onclick="delLoan(\''+lid_+'\')">🗑️</button>':'')+'</td></tr>'});
+loanTbl.innerHTML=ln;ltot.innerText='Inguzanyo: '+(adm?lt.toLocaleString()+' RWF':'🔒 *** RWF');
 var ch='',cs=Math.max(0,cmts.length-25);
-cmts.slice(-25).forEach((x,j)=>{var i=cs+j,arg="'"+esc(x.id||'')+"',"+i;
-ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+esc(x.n)+' • '+esc(x.hr)+'</small>'+(x.rep?'<div class="quote"><b>'+esc(x.rep.n)+'</b><br>'+esc(cut(x.rep.t,100))+'</div>':'')+esc(x.t)+'<div class="macts"><button type="button" title="Subiza" onclick="repTo('+arg+')">↩️ Subiza</button>'+(x.ph==me?'<button type="button" title="Siba" onclick="delMsg('+arg+')">🗑️</button>':'')+'</div></div>'});
-clist.innerHTML=ch;drawPay();drawArc()}
-async function push(){ensureOwners();acts.forEach(function(x){if(!x.id)x.id=newId()});cmts.forEach(function(x){if(!x.id)x.id=newId()});loans.forEach(function(x){if(!x.id)x.id=newId()});payouts.forEach(function(x){if(!x.id)x.id=newId()});archives.forEach(function(x){if(!x.id)x.id=newId()});draw();if(!auth.currentUser||!me||!grp||switching)return;
-try{var out=Object.assign({},db);if(ADM!=gAdm)delete out[ADM];await put(GP(),{db:out,acts:acts,loans:loans,cmts:cmts,payouts:payouts,archives:archives,cfg:cfg});live.innerText='🟢 Bihujwe neza'}
-catch(e){live.innerText=(e.status==401||e.status==403)?'🔴 Nta burenganzira ('+e.status+')':'🔴 Offline ('+e.message+')'}}
-async function pull(){if(!auth.currentUser||!me||!grp||switching)return;
-try{var d=await fetchDb();if(switching)return;applyData(d);if(!isOwn(me)&&!db[me])return logout('Wakuwe mu kibina. Baza Admin.');live.innerText='🟢 Bihujwe neza';draw();
+cmts.slice(-25).forEach(function(x,j){var i=cs+j,arg="'"+esc(x.id||'')+"',"+i;
+ch+='<div class="msg '+(x.ph==me?'me':'oth')+'"><small>'+esc(x.n)+onl(x.ph)+' • '+esc(x.hr)+'</small>'+(x.rep?'<div class="quote"><b>'+esc(x.rep.n)+'</b><br>'+esc(cut(x.rep.t,100))+'</div>':'')+esc(x.t)+'<div class="macts"><button type="button" title="Subiza" onclick="repTo('+arg+')">↩️ Subiza</button>'+(x.ph==me?'<button type="button" title="Siba" onclick="delMsg('+arg+')">🗑️</button>':'')+'</div></div>'});
+var atB=clist.scrollHeight-clist.scrollTop-clist.clientHeight<40,chg=clist._h!==ch;clist.innerHTML=ch;if(chg&&atB)clist.scrollTop=clist.scrollHeight;
+var pl='',pn=0;if(adm)acts.forEach(function(x,i){if(x.kind=='pen'&&pn++<10)pl+='<tr><td>'+esc(x.n)+'<br><small>'+esc(x.dt)+(x.note?' • '+esc(x.note):'')+'</small></td><td><b>'+(+x.a||0).toLocaleString()+'</b></td><td><button class="sm red" title="Siba" onclick="delAct(\''+esc(x.id)+'\','+i+')">🗑️</button></td></tr>'});
+penList.innerHTML=pl?'<table class="r2"><thead><tr><th>Izina</th><th>RWF</th><th></th></tr></thead><tbody>'+pl+'</tbody></table>':'<div class="sub">Nta hazabu irandikwa.</div>';
+drawPay();drawArc();if(t8.style.display=='block')drawHist();
+if(LANG=='en')i18nWalk(p2)}
+async function push(keys){ensureOwners();draw();if(!auth.currentUser||!me||!grp||switching)return;keys=keys||[];
+try{for(var i=0;i<keys.length;i++){var k=keys[i];if(ADMK[k]&&!adm)continue;await put(KP(k),k=='db'?dbOut():cur(k))}okLive();cacheSave()}catch(e){failLive(e)}}
+async function pull(){if(!auth.currentUser||!me||!grp||switching||pulling||document.hidden)return;pulling=1;
+try{var d=await fetchDb();if(switching)return;var d2=Object.assign({},d||{});delete d2.presence;var raw=JSON.stringify(d2);
+if(raw!==lastRaw){lastRaw=raw;applyData(d);if(!isOwn(me)&&!db[me])return logout('Wakuwe mu kibina. Baza Admin.');draw();cacheSave()}
+okLive();
 if(me!=ADM&&++pc%8==0){try{var gi=await fetchIdx(grp);if(gi&&gi.deleted===true)return logout(MSG_GDEL);if(gi&&gi.name&&gi.name!=gName){gName=gi.name;setHeader()}}catch(x){}}}
-catch(e){var c=e&&e.code||'';if(e.status==401||e.status==403||(c.indexOf('auth/')==0&&c!='auth/network-request-failed'))return logout('Uburenganzira bwarangiye. Ongera winjire.');live.innerText='🔴 Offline ('+e.message+')'}}
-auth.onAuthStateChanged(function(u){if(busy||me)return;if(u&&u.email&&u.email.slice(-DOM.length)==DOM){var c='DESI';try{c=sessionStorage.getItem('grp')||'DESI'}catch(x){}busy=true;enter(u.email.slice(0,-DOM.length),false,clnCode(c)||'DESI').finally(function(){busy=false})}});
+catch(e){var c=e&&e.code||'';if(e.status==401||e.status==403||(c.indexOf('auth/')==0&&c!='auth/network-request-failed'))return logout('Uburenganzira bwarangiye. Ongera winjire.');live.innerText='🔴 Offline ('+e.message+')'}
+finally{pulling=0}}
+auth.onAuthStateChanged(function(u){if(busy||me)return;if(u&&u.email&&u.email.slice(-DOM.length)==DOM){var p=u.email.slice(0,-DOM.length),c='DESI';try{c=sessionStorage.getItem('grp')||'DESI'}catch(x){}c=clnCode(c)||'DESI';if(bootCache(p,c))return;busy=true;enter(p,false,c).finally(function(){busy=false})}});
+(function(){var ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+['sumTbl','memTbl','actTbl','loanTbl','clist','admTbl','payBox','bankLine','momoLine','payTbl','arcList','yTot','hTbl','hLoan','hSum','audBody','penList'].forEach(function(id){var e=document.getElementById(id);if(!e)return;Object.defineProperty(e,'innerHTML',{configurable:true,get:function(){return ih.get.call(this)},set:function(v){if(this._h===v)return;this._h=v;ih.set.call(this,v)}})});
+['err','live','gMsg'].forEach(function(id){var e=document.getElementById(id);if(!e)return;Object.defineProperty(e,'innerText',{configurable:true,get:function(){return this.textContent},set:function(v){this.textContent=LANG=='en'?trText(String(v)):String(v)}})})})();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
+setLang(LANG);
 document.addEventListener('contextmenu',function(e){if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
 document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if(e.key=='F12'||(e.ctrlKey&&e.shiftKey&&k&&'ijc'.indexOf(k)>-1)||((e.ctrlKey||e.metaKey)&&k=='u')||(e.metaKey&&e.altKey&&k&&'iju'.indexOf(k)>-1)){e.preventDefault();return false}});
 </script>
